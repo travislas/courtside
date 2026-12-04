@@ -3,450 +3,753 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E41D2D">
 <title>Coca-Cola Courtside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Gurmukhi:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a shipped sports app, confident and quick, Canadian red and white.
-   IDEA: a fantasy app home screen modelled on India's biggest fantasy app's flow.
-   PICTURE: the app itself, phone-sized, with a red header and white cards.
-   COLOUR and TYPE: Coke red #E41E2B dominant, ink #15171a, ice #f3f4f6; Inter, Noto for Hindi/Punjabi.
-   LAYOUT: one phone column, max 480px, bottom tab bar, sticky draft bar. */
-:root{color-scheme:light;--red:#E41E2B;--dred:#B8121D;--ink:#15171a;--mut:#6b7280;--bg:#f3f4f6;--card:#fff;--line:#e5e7eb;--gold:#F5B700;--ok:#11823b}
+/* Coca-Cola Courtside concept demo. SWAN Consulting, BU111.
+   Dream11-style flow, Coke red primary, NBA blue secondary, black + off-white for contrast. */
+:root{--red:#E41D2D;--red2:#B5121F;--blue:#17408B;--blue2:#0E2B63;--ink:#151515;--off:#F7F5F0;--white:#fff;--mut:#6B6B6B;--line:#E6E2D8;--gold:#F4B400;--green:#138A3E;
+--hd:"Bebas Neue","Anton","Noto Sans Devanagari","Noto Sans Gurmukhi",Impact,sans-serif;--bd:Inter,"Noto Sans Devanagari","Noto Sans Gurmukhi",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#d9dbe0}
-body{font:15px/1.45 Inter,"Noto Sans Devanagari","Noto Sans Gurmukhi",system-ui,sans-serif;color:var(--ink);overflow-x:clip}
-button{font:inherit;cursor:pointer;border:0}
-input{font:inherit;font-size:16px}
+html,body{margin:0}
+body{font:15px/1.45 var(--bd);color:var(--ink);background:var(--off);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;font-size:16px}
+a{color:var(--blue)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.phone{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:84px;box-shadow:0 0 40px rgba(0,0,0,.15)}
-.top{background:var(--red);color:#fff;padding:12px 16px 14px;position:sticky;top:0;z-index:20}
-.toprow{display:flex;align-items:center;gap:10px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em;line-height:1.05}
-.logo small{display:block;font-weight:600;font-size:11px;opacity:.85}
-.lang{margin-left:auto;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.35)}
-.lang option{color:#000}
-.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
-main{padding:14px}
-.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-h2{font-size:18px;margin:2px 0 8px;line-height:1.2}
-h3{font-size:15px;margin:0 0 6px}
+.hd{font-family:var(--hd);font-weight:400;letter-spacing:.02em;line-height:.95}
+.num{font-family:var(--hd);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .mut{color:var(--mut);font-size:13px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:15px}
-.btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red)}
-.btn.dark{background:var(--ink)}
-.btn[disabled]{background:#c9cbd1;color:#fff;cursor:not-allowed}
-.row{display:flex;align-items:center;gap:10px}
-.tag{white-space:nowrap;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:#fde8ea;color:var(--dred)}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
-.nav button{background:none;padding:8px 2px 10px;font-size:11px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:60px}
-.nav button svg{width:22px;height:22px}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.halftone{background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.6px);background-size:9px 9px}
+.wood{background:repeating-linear-gradient(90deg,#c98a4b 0 46px,#c3813f 46px 92px,#cf9455 92px 138px),#c98a4b}
+
+/* shell */
+.app{min-height:100vh;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:40;background:var(--red);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.brand{display:flex;align-items:center;gap:8px}
+.brand b{font-family:var(--hd);font-size:24px;letter-spacing:.04em;line-height:1}
+.brand small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;opacity:.85;text-transform:uppercase}
+.tbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+.tbtn svg{width:20px;height:20px}
+.lang{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 8px;font-size:13px;font-weight:700}
+.lang option{color:#000}
+.av-me{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--red);font-weight:800;display:grid;place-items:center}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:14px 14px 100px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;font-size:11px;font-weight:700;color:var(--mut);min-height:62px}
+.nav button svg{width:23px;height:23px}
 .nav button.on{color:var(--red)}
-.foot{font-size:11px;color:var(--mut);text-align:center;padding:6px 18px 0}
+.nav .scanb{position:relative}
+.nav .scanb i{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(228,29,45,.45);border:4px solid #fff}
+.nav .scanb i svg{width:26px;height:26px}
+.foot{font-size:11px;color:var(--mut);text-align:center;padding:4px 16px 0;max-width:560px;margin:0 auto}
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr}
+  .top{grid-column:1/-1}
+  .nav{position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);grid-template-columns:1fr;grid-auto-rows:min-content;border-top:0;border-right:1px solid var(--line);padding:16px 10px;gap:4px}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px;min-height:48px}
+  .nav button.on{background:#fdecee}
+  .nav .scanb i{width:36px;height:36px;margin:0;border:0;box-shadow:none}
+  .nav .scanb i svg{width:20px;height:20px}
+  main{max-width:1040px;padding:24px 28px 40px}
+  .foot{max-width:1040px;padding-bottom:20px}
+  .hero .btn{max-width:380px}.hero .ball{width:150px;height:150px;right:60px}
+  .mrow{margin:0 0 6px;padding:2px 0 10px;flex-wrap:wrap;overflow:visible}.mrow .mc{flex:1 1 calc(50% - 6px);max-width:none}
+  .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+}
+
+/* common */
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(21,21,21,.05)}
+.card.dark{background:var(--ink);color:#fff}
+.card.blue{background:var(--blue);color:#fff}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 2px 10px}
+.sec h2{font-family:var(--hd);font-weight:400;font-size:28px;margin:0;letter-spacing:.03em}
+.sec button{font-weight:700;color:var(--red);font-size:13px}
+h3{margin:0 0 6px;font-size:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:15px;letter-spacing:.01em;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.blue{background:var(--blue)}
+.btn.dark{background:var(--ink)}
+.btn.ghost{background:transparent;color:var(--red);border:2px solid var(--red)}
+.btn.white{background:#fff;color:var(--red)}
+.btn[disabled]{background:#cfcac0;color:#fff;border-color:#cfcac0;cursor:not-allowed}
+.btn.big{font-family:var(--hd);font-size:26px;font-weight:400;letter-spacing:.05em;min-height:58px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{margin-left:auto}
+.stk{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--ink);color:#fff;transform:rotate(-2deg);white-space:nowrap}
+.stk.red{background:var(--red)}.stk.blue{background:var(--blue)}.stk.gold{background:var(--gold);color:var(--ink)}.stk.white{background:#fff;color:var(--ink)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.status.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.tbadge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--hd);font-size:15px;letter-spacing:.04em;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:80;opacity:0;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sheet{position:fixed;inset:0;background:rgba(21,21,21,.6);z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .in{background:var(--off);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .25s ease-out}
+@media(min-width:900px){.sheet{align-items:center}.sheet .in{border-radius:22px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.x{float:right;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;font-weight:700}
+.inp{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin:6px 0 10px}
+.inp:focus{border-color:var(--red);outline:0}
+.lbl{font-size:13px;font-weight:700}
+.err{color:var(--red);font-size:13px;font-weight:700;min-height:18px}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;margin:6px 0 14px}
+.check input{width:22px;height:22px;accent-color:var(--red)}
 </style>
 </head>
 <body>
-<div class="phone">
-<style>
-.hero{background:linear-gradient(160deg,var(--red),var(--dred));color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
-.hero .court{position:absolute;right:-40px;top:-30px;width:190px;opacity:.18}
-.hero h2{font-size:22px;margin:4px 0}
-.cd{display:flex;gap:8px;margin:10px 0 14px}
-.cd div{background:rgba(0,0,0,.22);border-radius:10px;padding:6px 10px;text-align:center;font-weight:800;font-size:18px;min-width:56px}
-.cd small{display:block;font-size:10px;font-weight:600;opacity:.85}
-.streak{display:flex;gap:8px;margin-top:8px}
-.streak span{flex:1;height:10px;border-radius:99px;background:var(--line)}
-.streak span.on{background:var(--red)}
-.game{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
-.game:first-of-type{border-top:0}
-.tm{display:flex;align-items:center;gap:8px;font-weight:700}
-.badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.how div{background:var(--bg);border-radius:12px;padding:10px 6px;font-size:12px}
-.how b{display:block;font-size:20px;color:var(--red)}
-</style>
+<div class="app">
 <header class="top">
-  <div class="toprow">
-    <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M1 16h30M16 1v30M5 5c6 6 6 16 0 22M27 5c-6 6-6 16 0 22" stroke="#E41E2B" stroke-width="2" fill="none"/></svg><div>Coca-Cola Courtside<small id="tagline"></small></div></div>
-    <select class="lang" id="lang" aria-label="Language">
-      <option value="en">EN</option><option value="fr">FR</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option>
-    </select>
-  </div>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><g fill="none" stroke="#E41D2D" stroke-width="2.2"><path d="M1 20h38M20 1v38"/><path d="M6.5 6.5c7 7 7 20 0 27M33.5 6.5c-7 7-7 20 0 27"/></g></svg>
+    <div><b>COURTSIDE</b><small>by Coca-Cola</small></div></div>
+  <span class="sp"></span>
+  <select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select>
+  <button class="tbtn" data-go="how" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+  <button class="av-me" data-go="profile" aria-label="Profile" id="meBtn">Y</button>
 </header>
-<main id="app"></main>
-<p class="foot" id="foot"></p>
 <nav class="nav" id="nav"></nav>
+<div><main id="main"></main><p class="foot" id="foot"></p></div>
 </div>
-
-<style>
-.dbar{position:sticky;top:62px;z-index:15;background:var(--ink);color:#fff;margin:-14px -14px 12px;padding:12px 14px}
-.dbar .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.dbar b{display:block;font-size:20px}
-.dbar small{font-size:11px;opacity:.75}
-.prog{display:flex;gap:4px;margin-top:10px}
-.prog i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.2)}
-.prog i.on{background:var(--gold)}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
-.tabs button{flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;min-height:38px}
-.tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
-.pl{display:grid;grid-template-columns:40px 1fr auto 44px;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.pl:first-child{border-top:0}
-.pl.sel{background:#fff6f6;margin:0 -14px;padding:10px 14px}
-.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
-.pl .nm{font-weight:700;line-height:1.2}
-.pl .meta{font-size:12px;color:var(--mut)}
-.cr{font-weight:800;text-align:right}
-.add{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--ok);color:var(--ok);font-size:22px;font-weight:800;line-height:1}
-.add.rm{border-color:var(--red);color:var(--red)}
-.add[disabled]{opacity:.3}
-.leaf{display:inline-block;vertical-align:-2px;margin-left:4px}
-.err{color:var(--red);font-size:13px;font-weight:600;min-height:18px;margin:6px 0}
-.cvc{display:flex;gap:6px}
-.cvc button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800}
-.cvc button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.sticky{position:sticky;bottom:72px;z-index:10;padding-top:8px}
-</style>
-
-<style>
-.lb{display:grid;grid-template-columns:28px 36px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.lb:first-of-type{border-top:0}
-.lb .rk{font-weight:800;color:var(--mut);text-align:center}
-.lb.me{background:#fff6f6;margin:0 -14px;padding:10px 14px}
-.lb .pts{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
-.code{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:10px;padding:10px 12px;font-weight:800;letter-spacing:.06em;margin:8px 0}
-.feed{max-height:180px;overflow:auto;font-size:13px}
-.feed p{margin:0;padding:6px 0;border-top:1px solid var(--line)}
-.feed p:first-child{border-top:0}
-.big{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
-</style>
-
-<style>
-.coupon{border:2px dashed var(--red);border-radius:14px;padding:14px;background:#fff;position:relative}
-.coupon .off{font-size:30px;font-weight:800;color:var(--red);line-height:1}
-.barcode{height:54px;margin:12px 0 4px;background:#fff}
-.ladder{display:grid;gap:8px}
-.ladder div{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:10px}
-.ladder b{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
-.medal{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fff7d6,#fff);border:1px solid #f1df9c;border-radius:14px;padding:12px}
-</style>
-
-<style>
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet[hidden]{display:none}
-.sheet .in{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .25s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.inp{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;text-transform:uppercase}
-.inp:focus{border-color:var(--red);outline:0}
-.reel{height:64px;overflow:hidden;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center;margin:12px 0}
-.ob{text-align:center;padding:10px 4px}
-.ob .num{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;font-size:28px;font-weight:800;display:grid;place-items:center;margin:6px auto 12px}
-.dots{display:flex;justify-content:center;gap:6px;margin:14px 0}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
-.dots i.on{background:var(--red);width:22px;border-radius:9px}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
-.toast.on{opacity:1}
-</style>
 <div class="sheet" id="sheet" hidden><div class="in" id="sheetIn" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<style>
+/* HOME */
+.hero{position:relative;overflow:hidden;border-radius:20px;color:#fff;margin-bottom:14px;background:linear-gradient(135deg,var(--red) 0 58%,var(--red2) 58% 100%);min-height:250px}
+.hero .court{position:absolute;right:-60px;bottom:-70px;width:330px;opacity:.22}
+.hero .diag{position:absolute;right:-30px;top:-40px;width:170px;height:340px;background:var(--blue);transform:rotate(24deg);opacity:.95}
+.hero .ball{position:absolute;right:18px;top:26px;width:104px;height:104px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+.hero .inner{position:relative;padding:18px 18px 18px}
+.hero h1{font-family:var(--hd);font-weight:400;font-size:clamp(64px,19vw,104px);line-height:.82;margin:12px 0 6px;letter-spacing:.01em;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hero p{margin:0 0 14px;max-width:24ch;font-weight:600}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:rgba(0,0,0,.28);border-radius:12px;padding:8px 12px;min-width:84px}
+.chip b{display:block;font-family:var(--hd);font-size:28px;font-weight:400;line-height:1}
+.chip span{font-size:11px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
+.feat{position:relative;overflow:hidden;border-radius:18px;background:var(--ink);color:#fff;padding:16px;margin-bottom:14px}
+.feat .lines{position:absolute;inset:0;opacity:.14}
+.sb{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
+.sb .tm b{display:block;font-family:var(--hd);font-size:22px;font-weight:400;letter-spacing:.04em}
+.sb .tm .tbadge{margin:0 auto 6px;width:52px;height:52px;font-size:20px}
+.sb .score{font-family:var(--hd);font-size:46px;line-height:1}
+.clock{display:inline-flex;gap:6px;justify-content:center;margin-top:4px}
+.clock span{background:#000;border:1px solid #333;color:#ffb3b8;font-family:var(--hd);font-size:22px;padding:4px 8px;border-radius:6px;min-width:44px;text-shadow:0 0 8px rgba(228,29,45,.8)}
+.clock small{display:block;font-size:9px;color:#aaa;font-family:var(--bd);font-weight:700;letter-spacing:.08em;text-shadow:none}
+.mrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -14px 6px;padding-left:14px;scrollbar-width:none}
+.mrow::-webkit-scrollbar{display:none}
+.mc{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 0 var(--line),0 6px 16px rgba(21,21,21,.06);border-top:4px solid var(--blue)}
+.mc .teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:10px 0}
+.mc .teams div{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:13px}
+.mc .vs{font-family:var(--hd);font-size:22px;color:var(--mut)}
+.mc .when{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}
+.promo{position:relative;overflow:hidden;border-radius:18px;background:var(--blue);color:#fff;padding:16px;margin-bottom:14px}
+.promo h3{font-family:var(--hd);font-weight:400;font-size:30px;line-height:.95;margin:6px 0;max-width:15ch}
+.promo .can{position:absolute;right:14px;bottom:-12px;width:70px}
+.mini{display:grid;grid-template-columns:26px 32px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.mini:first-child{border-top:0}
+.mini .r{font-family:var(--hd);font-size:22px;text-align:center;color:var(--mut)}
+.mini .a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.mini .p{font-family:var(--hd);font-size:24px}
+.mini.me{background:#fdecee;margin:0 -16px;padding:9px 16px}
+.how3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.how3 div{background:var(--off);border-radius:12px;padding:12px 8px;text-align:center;font-size:12px;font-weight:600}
+.how3 b{display:block;font-family:var(--hd);font-size:34px;color:var(--red);font-weight:400;line-height:1}
+</style>
+
+<style>
+/* SCAN */
+.vf{position:relative;aspect-ratio:1;max-width:330px;margin:4px auto 14px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#2b2b2b,#0b0b0b);overflow:hidden}
+.vf .can{position:absolute;left:50%;top:50%;width:46%;transform:translate(-50%,-50%) rotate(-8deg);opacity:.92}
+.vf .corner{position:absolute;width:48px;height:48px;border:5px solid #fff}
+.vf .c1{left:20px;top:20px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.vf .c2{right:20px;top:20px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.vf .c3{left:20px;bottom:20px;border-right:0;border-top:0;border-radius:0 0 0 14px}
+.vf .c4{right:20px;bottom:20px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.vf .line{position:absolute;left:24px;right:24px;height:3px;background:var(--red);box-shadow:0 0 18px 4px rgba(228,29,45,.7);animation:scan 2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:22%}50%{top:76%}}
+.vf .hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#fff;font-size:12px;font-weight:700}
+.rules li{margin:4px 0}
+.ok{text-align:center;padding:6px 4px 4px}
+.burst{width:120px;height:120px;margin:4px auto 10px;position:relative}
+.burst .ring{position:absolute;inset:0;border-radius:50%;background:var(--red);display:grid;place-items:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.burst .ring svg{width:60px;height:60px}
+.burst i{position:absolute;left:50%;top:50%;width:8px;height:22px;margin:-11px 0 0 -4px;border-radius:4px;background:var(--blue);animation:ray .6s ease-out forwards}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+@keyframes ray{from{opacity:1;transform:rotate(var(--a)) translateY(-40px) scaleY(.4)}to{opacity:0;transform:rotate(var(--a)) translateY(-86px) scaleY(1)}}
+.prod{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px;margin:12px 0;text-align:left}
+</style>
+
+<style>
+/* BUILD TEAM */
+.dhead{position:sticky;top:60px;z-index:20;background:var(--ink);color:#fff;margin:-14px -14px 12px;padding:12px 14px 10px}
+@media(min-width:900px){.dhead{margin:-24px -28px 14px;padding:14px 28px}}
+.dnums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}
+.dnums b{display:block;font-family:var(--hd);font-size:32px;font-weight:400;line-height:1}
+.dnums small{font-size:11px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.05em}
+.segs{display:flex;gap:4px;margin-top:10px}
+.segs i{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.18);transition:background .2s}
+.segs i.on{background:var(--red)}
+.tcount{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:11px;font-weight:700}
+.tcount span{background:rgba(255,255,255,.12);padding:3px 7px;border-radius:6px}
+.ptabs{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-radius:12px;overflow:hidden;margin-bottom:8px;box-shadow:0 1px 0 var(--line)}
+.ptabs button{padding:10px 2px;font-weight:800;font-size:13px;border-bottom:3px solid transparent;min-height:48px}
+.ptabs button small{display:block;font-size:10px;color:var(--mut);font-weight:700}
+.ptabs button.on{border-bottom-color:var(--red);color:var(--red)}
+.pinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--mut);margin:4px 2px 8px}
+.sorts{display:flex;gap:6px}
+.sorts button{font-size:11px;font-weight:800;padding:6px 8px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.sorts button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.plist{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.pc{display:grid;grid-template-columns:52px 1fr auto 46px;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);transition:background .2s}
+.pc:first-child{border-top:0}
+.pc.sel{background:#fdecee;box-shadow:inset 4px 0 0 var(--red)}
+.pc.dim{opacity:.45}
+.pc .nm{font-weight:800;line-height:1.15;text-align:left}
+.pc .meta{font-size:12px;color:var(--mut);font-weight:600}
+.pc .fp{text-align:right}
+.pc .fp b{display:block;font-family:var(--hd);font-size:22px;font-weight:400;line-height:1}
+.pc .fp small{font-size:10px;color:var(--mut);font-weight:700}
+.addb{width:42px;height:42px;border-radius:50%;border:2px solid var(--green);color:var(--green);font-size:24px;font-weight:800;line-height:1;display:grid;place-items:center;background:#fff;transition:transform .15s}
+.addb.rm{border-color:var(--red);color:#fff;background:var(--red)}
+.addb[disabled]{opacity:.3}
+.addb.pulse{animation:pp .3s}
+@keyframes pp{50%{transform:scale(1.25)}}
+.head{position:relative;width:52px;height:52px;border-radius:50%;flex:none}
+.head svg{width:100%;height:100%;display:block;border-radius:50%}
+.head .jn{position:absolute;right:-2px;bottom:-2px;background:#fff;color:var(--ink);font-family:var(--hd);font-size:14px;border-radius:6px;padding:0 4px;line-height:1.2;border:1px solid var(--line)}
+.leaf{display:inline-block;vertical-align:-1px;margin-left:4px}
+.dfoot{position:sticky;bottom:72px;z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 0 4px;background:linear-gradient(transparent,var(--off) 30%)}
+@media(min-width:900px){.dfoot{bottom:0}}
+.court{position:relative;border-radius:18px;overflow:hidden;padding:16px 10px 18px;color:#fff;margin-bottom:14px}
+.court .mk{position:absolute;inset:0;width:100%;height:100%}
+.court .rowp{position:relative;display:flex;justify-content:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.court .pp{display:flex;flex-direction:column;align-items:center;width:84px;text-align:center}
+.court .pp .head{width:56px;height:56px;border:3px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,.3)}
+.court .pp b{display:block;background:var(--ink);font-size:11px;padding:2px 6px;border-radius:6px;margin-top:-6px;position:relative;white-space:nowrap;max-width:84px;overflow:hidden;text-overflow:ellipsis}
+.court .pp small{font-size:10px;font-weight:800;background:#fff;color:var(--ink);border-radius:4px;padding:0 5px;margin-top:2px}
+.court .cv{position:absolute;top:-4px;left:-4px;background:var(--red);color:#fff;font-family:var(--hd);font-size:14px;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;border:2px solid #fff}
+.court .cv.v{background:var(--blue)}
+.cvx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cvx div{border-radius:14px;padding:12px;color:#fff}
+.cvx b{font-family:var(--hd);font-size:34px;font-weight:400;line-height:1;display:block}
+.cvr{display:grid;grid-template-columns:52px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+.cvr:first-child{border-top:0}
+.cvb{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.cvb small{font-size:9px;color:var(--mut);font-weight:700;margin-top:2px}
+.cvb.on{background:var(--red);border-color:var(--red);color:#fff}
+.cvb.on small{color:#ffd5d8}
+.cvb.v.on{background:var(--blue);border-color:var(--blue)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:80px;margin:8px 0}
+.bars div{flex:1;background:var(--blue);border-radius:6px 6px 0 0;position:relative}
+.bars div span{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:11px;font-weight:800}
+.stat3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:10px 0}
+.stat3 div{background:#fff;border-radius:12px;padding:8px}
+.stat3 b{display:block;font-family:var(--hd);font-size:26px;font-weight:400}
+.stat3 small{font-size:10px;font-weight:700;color:var(--mut)}
+</style>
+
+<style>
+/* LEAGUES + LEADERBOARD */
+.lg{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.lg .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:var(--hd);font-size:22px}
+.codebox{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--off);border:2px dashed #d9d2c3;border-radius:12px;padding:10px 12px;margin:12px 0 8px}
+.codebox b{font-family:var(--hd);font-size:26px;letter-spacing:.12em;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--off)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;padding:4px;margin-bottom:12px;box-shadow:0 1px 0 var(--line)}
+.seg button{padding:10px;border-radius:9px;font-weight:800}
+.seg button.on{background:var(--ink);color:#fff}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;margin:6px 0 4px;text-align:center}
+.podium .pd{display:flex;flex-direction:column;align-items:center}
+.podium .pa{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2);margin-bottom:6px}
+.podium .st{width:100%;border-radius:12px 12px 0 0;color:#fff;padding:8px 4px}
+.podium .st b{display:block;font-family:var(--hd);font-size:40px;font-weight:400;line-height:1}
+.podium .st span{font-family:var(--hd);font-size:22px}
+.lbr{display:grid;grid-template-columns:34px 22px 36px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lbr:first-child{border-top:0}
+.lbr .rk{font-family:var(--hd);font-size:26px;text-align:center}
+.lbr .mv{font-size:11px;font-weight:800;text-align:center}
+.lbr .mv.up{color:var(--green)}.lbr .mv.dn{color:var(--red)}
+.lbr .a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.lbr .pts{font-family:var(--hd);font-size:28px;text-align:right;transition:color .3s}
+.lbr .pts.bump{color:var(--red)}
+.lbr.me{background:#fdecee;margin:0 -16px;padding:10px 16px}
+.lbr.cut{border-top:2px dashed var(--red)}
+.vs2{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.vs2 b{font-family:var(--hd);font-size:40px;font-weight:400;display:block;line-height:1}
+.hbar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:10px;background:var(--line)}
+.hbar i{display:block;transition:width .3s}
+.feed{max-height:190px;overflow:auto;font-size:13px}
+.feed p{margin:0;padding:7px 0;border-top:1px solid var(--line);display:flex;gap:8px}
+.feed p:first-child{border-top:0}
+.feed p b{color:var(--red);margin-left:auto;font-family:var(--hd);font-size:18px;font-weight:400}
+.big{font-family:var(--hd);font-size:72px;line-height:.9;font-weight:400}
+.pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+</style>
+
+<style>
+/* REWARDS + PROFILE + HOW */
+.ticket{position:relative;display:grid;grid-template-columns:1fr 92px;background:#fff;border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 6px 16px rgba(21,21,21,.06)}
+.ticket::before,.ticket::after{content:"";position:absolute;right:82px;width:20px;height:20px;border-radius:50%;background:var(--off)}
+.ticket::before{top:-10px}.ticket::after{bottom:-10px}
+.ticket .l{padding:14px}
+.ticket .l b{font-family:var(--hd);font-size:30px;font-weight:400;line-height:1;display:block}
+.ticket .r{border-left:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;text-align:center}
+.ticket .r b{font-family:var(--hd);font-size:26px;font-weight:400;line-height:1}
+.ticket .r small{font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.ticket.red .r{background:var(--red);color:#fff;border-left-color:#fff}.ticket.red .r small{color:#ffd5d8}
+.ticket.blue .r{background:var(--blue);color:#fff;border-left-color:#fff}.ticket.blue .r small{color:#cdd8f0}
+.ticket.ink .r{background:var(--ink);color:#fff;border-left-color:#fff}.ticket.ink .r small{color:#bbb}
+.barcode{height:56px;width:100%;margin:10px 0 2px}
+.coupon{border:2px dashed var(--red);border-radius:16px;padding:14px;background:#fff;margin-bottom:12px;position:relative;overflow:hidden}
+.coupon .off{font-family:var(--hd);font-size:42px;color:var(--red);line-height:.95}
+.raps{position:relative;overflow:hidden;border-radius:18px;background:var(--ink);color:#fff;padding:16px;margin-bottom:14px}
+.raps h3{font-family:var(--hd);font-weight:400;font-size:32px;line-height:.95;margin:6px 0}
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ach div{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;font-size:11px;font-weight:700}
+.ach div.lock{opacity:.4;filter:grayscale(1)}
+.ach svg{width:44px;height:44px;display:block;margin:0 auto 6px}
+.hist{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.hist:first-child{border-top:0}
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;background:#fff;border-radius:14px;padding:12px}
+.step .n{width:52px;height:52px;border-radius:12px;background:var(--red);color:#fff;font-family:var(--hd);font-size:34px;display:grid;place-items:center}
+.step:nth-child(even) .n{background:var(--blue)}
+.step p{margin:2px 0 0;font-size:13px;color:#444}
+table.sc{width:100%;border-collapse:collapse;font-size:14px}
+table.sc td{padding:9px 4px;border-top:1px solid var(--line)}
+table.sc tr:first-child td{border-top:0}
+table.sc td:last-child{text-align:right;font-family:var(--hd);font-size:22px}
+details{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+details summary{font-weight:800;cursor:pointer}
+details p{margin:8px 0 2px;font-size:14px;color:#333}
+.reel{height:72px;border-radius:14px;background:var(--ink);color:#fff;font-family:var(--hd);font-size:30px;display:grid;place-items:center;margin:12px 0;text-align:center;padding:0 10px}
+.dots{display:flex;justify-content:center;gap:6px;margin:14px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red);width:24px;border-radius:9px}
+.obimg{height:170px;border-radius:18px;margin-bottom:14px;display:grid;place-items:center;position:relative;overflow:hidden}
+</style>
+
 <script>
 {
-// ---------- language ----------
+// ===================== TEXT =====================
 const T={
-en:{tag:"Free weekly NBA fantasy",home:"Home",league:"League",team:"My Team",live:"Live",rewards:"Rewards",week:"Week 7",dates:"Dec 6 to Dec 12",lockIn:"Lineup locks in",d:"days",h:"hrs",m:"min",locked:"Scan a Coke pack to enter this week's league",scan:"Scan Coke pack",free:"No purchase necessary: get a free code",entered:"You're in for Week 7",create:"Create your team",edit:"Edit team",streak:"Weekly streak",streakTxt:"weeks in a row",games:"This week's games",howT:"How it works",how1:"Buy a Coke pack of 6 or fewer",how2:"Draft 8 NBA players with friends",how3:"Win your league, win prizes",players:"Players",credits:"Credits left",perTeam:"Max 5 from one team",all:"All",next:"Next",save:"Save team",auto:"Quick pick",pickC:"Choose Captain and Vice-Captain",cx:"C gets 2x points. VC gets 1.5x.",needC:"Pick a C and a VC",needPos:"Pick at least 1 of each position",needEight:"Pick 8 players",overCr:"Not enough credits",overTeam:"Max 5 players from one team",saved:"Team saved. See you at game night!",standings:"Standings",thisWeek:"This week",invite:"Invite friends",copied:"Link copied",copy:"Copy",superfan:"Superfan Challenge",superTxt:"Public league. Can your lineup beat the Raptors superfan's?",join:"Join",sim:"Start game night",simTxt:"Watch your players score live. Demo: results are simulated.",needTeam:"Create your team first",won:"You won the week!",wonTxt:"League winners enter the weekly prize draw.",stq:"Skill-testing question",stqTxt:"Required before any prize is claimed.",check:"Submit",wrong:"Not quite, try again",draw:"Spin the prize draw",drawing:"Drawing...",youWon:"You won",toWallet:"Added to your wallet",wallet:"Your coupons",none:"No coupons yet. Win your league to enter the draw.",use:"Show at checkout",prizes:"Weekly prizes",p1:"10% off a Coke pack",p2:"15% off a Coke pack",p3:"20% off a Coke pack",p4:"Courtside merch",p5:"2 Raptors season tickets",scanT:"Scan your Coke pack",scanTxt:"Use your phone camera on the QR code on any Coke pack of 6 or fewer, or type the pack code.",enter:"Enter code",demo:"Use demo pack code",unlocked:"Pack scanned. Week 7 unlocked!",bad:"That code doesn't look right",weekly:"Weekly+ Coke drinker",weeklyTxt:"4 weeks in a row. Badge unlocked!",skip:"Skip",start:"Let's go",live2:"LIVE",final:"FINAL",you:"You",pts:"pts",foot:"Concept demo by SWAN Consulting for BU111. Not an official Coca-Cola or NBA product. Sample players, scores and prizes.",ob1:"Scan any Coke pack of 6 or fewer to enter this week's league. No purchase necessary.",ob2:"Draft 8 NBA players within 100 credits. Your Captain scores 2x.",ob3:"Beat your friends this week, enter the prize draw, keep your streak going.",gameNight:"Game night",leagueName:"Group Chat League",members:"members",redeemed:"Show this at the till",claim:"Claim prize"},
-fr:{tag:"Fantasy NBA hebdo gratuit",home:"Accueil",league:"Ligue",team:"Mon équipe",live:"En direct",rewards:"Récompenses",week:"Semaine 7",dates:"6 au 12 déc.",lockIn:"Verrouillage dans",d:"j",h:"h",m:"min",locked:"Scannez un emballage Coke pour entrer dans la ligue de la semaine",scan:"Scanner l'emballage",free:"Aucun achat requis : code gratuit",entered:"Vous êtes inscrit pour la semaine 7",create:"Créer votre équipe",edit:"Modifier l'équipe",streak:"Série hebdo",streakTxt:"semaines de suite",games:"Matchs de la semaine",howT:"Comment ça marche",how1:"Achetez un emballage Coke de 6 ou moins",how2:"Repêchez 8 joueurs NBA avec vos amis",how3:"Gagnez la ligue, gagnez des prix",players:"Joueurs",credits:"Crédits restants",perTeam:"Max 5 par équipe",all:"Tous",next:"Suivant",save:"Enregistrer",auto:"Choix rapide",pickC:"Choisissez capitaine et vice-capitaine",cx:"C : 2x les points. VC : 1,5x.",needC:"Choisissez un C et un VC",needPos:"Au moins 1 joueur par position",needEight:"Choisissez 8 joueurs",overCr:"Pas assez de crédits",overTeam:"Max 5 joueurs d'une même équipe",saved:"Équipe enregistrée. À la soirée match!",standings:"Classement",thisWeek:"Cette semaine",invite:"Inviter des amis",copied:"Lien copié",copy:"Copier",superfan:"Défi Superfan",superTxt:"Ligue publique. Battrez-vous l'équipe du superfan des Raptors?",join:"Joindre",sim:"Lancer la soirée match",simTxt:"Vos joueurs marquent en direct. Démo : résultats simulés.",needTeam:"Créez d'abord votre équipe",won:"Vous avez gagné la semaine!",wonTxt:"Les gagnants de ligue participent au tirage hebdo.",stq:"Question d'habileté",stqTxt:"Requise avant de réclamer un prix.",check:"Valider",wrong:"Presque, réessayez",draw:"Lancer le tirage",drawing:"Tirage...",youWon:"Vous gagnez",toWallet:"Ajouté à votre portefeuille",wallet:"Vos coupons",none:"Aucun coupon. Gagnez votre ligue pour participer.",use:"Montrer à la caisse",prizes:"Prix de la semaine",p1:"10 % sur un emballage Coke",p2:"15 % sur un emballage Coke",p3:"20 % sur un emballage Coke",p4:"Articles Courtside",p5:"2 abonnements des Raptors",scanT:"Scannez votre emballage",scanTxt:"Visez le code QR sur un emballage Coke de 6 ou moins, ou entrez le code.",enter:"Entrer le code",demo:"Code démo",unlocked:"Emballage scanné. Semaine 7 débloquée!",bad:"Ce code ne semble pas valide",weekly:"Buveur Coke hebdo+",weeklyTxt:"4 semaines de suite. Badge débloqué!",skip:"Passer",start:"C'est parti",live2:"EN DIRECT",final:"FINAL",you:"Vous",pts:"pts",foot:"Démo conceptuelle de SWAN Consulting pour BU111. Produit non officiel de Coca-Cola ou de la NBA. Données fictives.",ob1:"Scannez un emballage Coke de 6 ou moins pour entrer. Aucun achat requis.",ob2:"Repêchez 8 joueurs NBA avec 100 crédits. Votre capitaine compte double.",ob3:"Battez vos amis, participez au tirage, gardez votre série.",gameNight:"Soirée match",leagueName:"Ligue du groupe",members:"membres",redeemed:"À montrer à la caisse",claim:"Réclamer le prix"},
-hi:{tag:"मुफ़्त साप्ताहिक NBA फ़ैंटेसी",home:"होम",league:"लीग",team:"मेरी टीम",live:"लाइव",rewards:"इनाम",week:"सप्ताह 7",dates:"6 से 12 दिसंबर",lockIn:"लाइनअप लॉक होगा",d:"दिन",h:"घंटे",m:"मिनट",locked:"इस हफ़्ते की लीग में आने के लिए Coke पैक स्कैन करें",scan:"Coke पैक स्कैन करें",free:"खरीद ज़रूरी नहीं: मुफ़्त कोड लें",entered:"आप सप्ताह 7 में शामिल हैं",create:"अपनी टीम बनाएं",edit:"टीम बदलें",streak:"साप्ताहिक स्ट्रीक",streakTxt:"लगातार हफ़्ते",games:"इस हफ़्ते के मैच",howT:"कैसे खेलें",how1:"6 या कम का Coke पैक खरीदें",how2:"दोस्तों के साथ 8 NBA खिलाड़ी चुनें",how3:"लीग जीतें, इनाम जीतें",players:"खिलाड़ी",credits:"बचे क्रेडिट",perTeam:"एक टीम से अधिकतम 5",all:"सभी",next:"आगे",save:"टीम सेव करें",auto:"जल्दी चुनें",pickC:"कप्तान और उप-कप्तान चुनें",cx:"C को 2x अंक। VC को 1.5x।",needC:"एक C और एक VC चुनें",needPos:"हर पोज़िशन से कम से कम 1",needEight:"8 खिलाड़ी चुनें",overCr:"क्रेडिट कम हैं",overTeam:"एक टीम से अधिकतम 5 खिलाड़ी",saved:"टीम सेव हो गई। गेम नाइट पर मिलते हैं!",standings:"रैंकिंग",thisWeek:"इस हफ़्ते",invite:"दोस्तों को बुलाएं",copied:"लिंक कॉपी हुआ",copy:"कॉपी",superfan:"सुपरफ़ैन चैलेंज",superTxt:"पब्लिक लीग। क्या आपकी टीम Raptors सुपरफ़ैन को हरा सकती है?",join:"जुड़ें",sim:"गेम नाइट शुरू करें",simTxt:"अपने खिलाड़ियों को लाइव स्कोर करते देखें। डेमो: नतीजे सिम्युलेटेड हैं।",needTeam:"पहले अपनी टीम बनाएं",won:"आपने यह हफ़्ता जीता!",wonTxt:"लीग विजेता साप्ताहिक इनाम ड्रॉ में जाते हैं।",stq:"कौशल-परीक्षण प्रश्न",stqTxt:"इनाम लेने से पहले ज़रूरी।",check:"जमा करें",wrong:"फिर से कोशिश करें",draw:"इनाम ड्रॉ घुमाएं",drawing:"ड्रॉ हो रहा है...",youWon:"आपने जीता",toWallet:"आपके वॉलेट में जोड़ा गया",wallet:"आपके कूपन",none:"अभी कोई कूपन नहीं। ड्रॉ के लिए अपनी लीग जीतें।",use:"चेकआउट पर दिखाएं",prizes:"साप्ताहिक इनाम",p1:"Coke पैक पर 10% छूट",p2:"Coke पैक पर 15% छूट",p3:"Coke पैक पर 20% छूट",p4:"Courtside मर्च",p5:"Raptors के 2 सीज़न टिकट",scanT:"अपना Coke पैक स्कैन करें",scanTxt:"6 या कम के किसी भी Coke पैक के QR कोड पर फ़ोन कैमरा लगाएं, या पैक कोड लिखें।",enter:"कोड डालें",demo:"डेमो पैक कोड",unlocked:"पैक स्कैन हुआ। सप्ताह 7 खुल गया!",bad:"यह कोड सही नहीं लगता",weekly:"वीकली+ Coke ड्रिंकर",weeklyTxt:"लगातार 4 हफ़्ते। बैज मिला!",skip:"छोड़ें",start:"चलो शुरू करें",live2:"लाइव",final:"फ़ाइनल",you:"आप",pts:"अंक",foot:"SWAN Consulting का BU111 के लिए कॉन्सेप्ट डेमो। Coca-Cola या NBA का आधिकारिक प्रोडक्ट नहीं। नमूना डेटा।",ob1:"इस हफ़्ते की लीग के लिए 6 या कम का Coke पैक स्कैन करें। खरीद ज़रूरी नहीं।",ob2:"100 क्रेडिट में 8 NBA खिलाड़ी चुनें। कप्तान को 2x अंक।",ob3:"दोस्तों को हराएं, इनाम ड्रॉ में जाएं, स्ट्रीक जारी रखें।",gameNight:"गेम नाइट",leagueName:"ग्रुप चैट लीग",members:"सदस्य",redeemed:"काउंटर पर दिखाएं",claim:"इनाम लें"},
-pa:{tag:"ਮੁਫ਼ਤ ਹਫ਼ਤਾਵਾਰੀ NBA ਫ਼ੈਂਟੇਸੀ",home:"ਹੋਮ",league:"ਲੀਗ",team:"ਮੇਰੀ ਟੀਮ",live:"ਲਾਈਵ",rewards:"ਇਨਾਮ",week:"ਹਫ਼ਤਾ 7",dates:"6 ਤੋਂ 12 ਦਸੰਬਰ",lockIn:"ਲਾਈਨਅੱਪ ਲਾਕ ਹੋਵੇਗਾ",d:"ਦਿਨ",h:"ਘੰਟੇ",m:"ਮਿੰਟ",locked:"ਇਸ ਹਫ਼ਤੇ ਦੀ ਲੀਗ ਲਈ Coke ਪੈਕ ਸਕੈਨ ਕਰੋ",scan:"Coke ਪੈਕ ਸਕੈਨ ਕਰੋ",free:"ਖ਼ਰੀਦ ਜ਼ਰੂਰੀ ਨਹੀਂ: ਮੁਫ਼ਤ ਕੋਡ ਲਓ",entered:"ਤੁਸੀਂ ਹਫ਼ਤਾ 7 ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ",create:"ਆਪਣੀ ਟੀਮ ਬਣਾਓ",edit:"ਟੀਮ ਬਦਲੋ",streak:"ਹਫ਼ਤਾਵਾਰੀ ਸਟ੍ਰੀਕ",streakTxt:"ਲਗਾਤਾਰ ਹਫ਼ਤੇ",games:"ਇਸ ਹਫ਼ਤੇ ਦੇ ਮੈਚ",howT:"ਕਿਵੇਂ ਖੇਡੀਏ",how1:"6 ਜਾਂ ਘੱਟ ਦਾ Coke ਪੈਕ ਖ਼ਰੀਦੋ",how2:"ਦੋਸਤਾਂ ਨਾਲ 8 NBA ਖਿਡਾਰੀ ਚੁਣੋ",how3:"ਲੀਗ ਜਿੱਤੋ, ਇਨਾਮ ਜਿੱਤੋ",players:"ਖਿਡਾਰੀ",credits:"ਬਾਕੀ ਕ੍ਰੈਡਿਟ",perTeam:"ਇੱਕ ਟੀਮ ਤੋਂ ਵੱਧ ਤੋਂ ਵੱਧ 5",all:"ਸਾਰੇ",next:"ਅੱਗੇ",save:"ਟੀਮ ਸੇਵ ਕਰੋ",auto:"ਜਲਦੀ ਚੁਣੋ",pickC:"ਕਪਤਾਨ ਅਤੇ ਉਪ-ਕਪਤਾਨ ਚੁਣੋ",cx:"C ਨੂੰ 2x ਅੰਕ। VC ਨੂੰ 1.5x।",needC:"ਇੱਕ C ਅਤੇ ਇੱਕ VC ਚੁਣੋ",needPos:"ਹਰ ਪੋਜ਼ੀਸ਼ਨ ਤੋਂ ਘੱਟੋ-ਘੱਟ 1",needEight:"8 ਖਿਡਾਰੀ ਚੁਣੋ",overCr:"ਕ੍ਰੈਡਿਟ ਘੱਟ ਹਨ",overTeam:"ਇੱਕ ਟੀਮ ਤੋਂ ਵੱਧ ਤੋਂ ਵੱਧ 5 ਖਿਡਾਰੀ",saved:"ਟੀਮ ਸੇਵ ਹੋ ਗਈ। ਗੇਮ ਨਾਈਟ 'ਤੇ ਮਿਲਦੇ ਹਾਂ!",standings:"ਰੈਂਕਿੰਗ",thisWeek:"ਇਸ ਹਫ਼ਤੇ",invite:"ਦੋਸਤਾਂ ਨੂੰ ਸੱਦੋ",copied:"ਲਿੰਕ ਕਾਪੀ ਹੋਇਆ",copy:"ਕਾਪੀ",superfan:"ਸੁਪਰਫ਼ੈਨ ਚੈਲੰਜ",superTxt:"ਪਬਲਿਕ ਲੀਗ। ਕੀ ਤੁਹਾਡੀ ਟੀਮ Raptors ਸੁਪਰਫ਼ੈਨ ਨੂੰ ਹਰਾ ਸਕਦੀ ਹੈ?",join:"ਜੁੜੋ",sim:"ਗੇਮ ਨਾਈਟ ਸ਼ੁਰੂ ਕਰੋ",simTxt:"ਆਪਣੇ ਖਿਡਾਰੀਆਂ ਨੂੰ ਲਾਈਵ ਸਕੋਰ ਕਰਦੇ ਵੇਖੋ। ਡੈਮੋ: ਨਤੀਜੇ ਸਿਮੂਲੇਟਡ ਹਨ।",needTeam:"ਪਹਿਲਾਂ ਆਪਣੀ ਟੀਮ ਬਣਾਓ",won:"ਤੁਸੀਂ ਇਹ ਹਫ਼ਤਾ ਜਿੱਤਿਆ!",wonTxt:"ਲੀਗ ਜੇਤੂ ਹਫ਼ਤਾਵਾਰੀ ਇਨਾਮ ਡਰਾਅ ਵਿੱਚ ਜਾਂਦੇ ਹਨ।",stq:"ਹੁਨਰ-ਪਰਖ ਸਵਾਲ",stqTxt:"ਇਨਾਮ ਲੈਣ ਤੋਂ ਪਹਿਲਾਂ ਜ਼ਰੂਰੀ।",check:"ਜਮ੍ਹਾਂ ਕਰੋ",wrong:"ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",draw:"ਇਨਾਮ ਡਰਾਅ ਘੁਮਾਓ",drawing:"ਡਰਾਅ ਹੋ ਰਿਹਾ ਹੈ...",youWon:"ਤੁਸੀਂ ਜਿੱਤਿਆ",toWallet:"ਤੁਹਾਡੇ ਵਾਲਿਟ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ",wallet:"ਤੁਹਾਡੇ ਕੂਪਨ",none:"ਅਜੇ ਕੋਈ ਕੂਪਨ ਨਹੀਂ। ਡਰਾਅ ਲਈ ਆਪਣੀ ਲੀਗ ਜਿੱਤੋ।",use:"ਚੈੱਕਆਊਟ 'ਤੇ ਵਿਖਾਓ",prizes:"ਹਫ਼ਤਾਵਾਰੀ ਇਨਾਮ",p1:"Coke ਪੈਕ 'ਤੇ 10% ਛੋਟ",p2:"Coke ਪੈਕ 'ਤੇ 15% ਛੋਟ",p3:"Coke ਪੈਕ 'ਤੇ 20% ਛੋਟ",p4:"Courtside ਮਰਚ",p5:"Raptors ਦੀਆਂ 2 ਸੀਜ਼ਨ ਟਿਕਟਾਂ",scanT:"ਆਪਣਾ Coke ਪੈਕ ਸਕੈਨ ਕਰੋ",scanTxt:"6 ਜਾਂ ਘੱਟ ਦੇ ਕਿਸੇ ਵੀ Coke ਪੈਕ ਦੇ QR ਕੋਡ 'ਤੇ ਫ਼ੋਨ ਕੈਮਰਾ ਲਾਓ, ਜਾਂ ਪੈਕ ਕੋਡ ਲਿਖੋ।",enter:"ਕੋਡ ਪਾਓ",demo:"ਡੈਮੋ ਪੈਕ ਕੋਡ",unlocked:"ਪੈਕ ਸਕੈਨ ਹੋਇਆ। ਹਫ਼ਤਾ 7 ਖੁੱਲ੍ਹ ਗਿਆ!",bad:"ਇਹ ਕੋਡ ਠੀਕ ਨਹੀਂ ਲੱਗਦਾ",weekly:"ਵੀਕਲੀ+ Coke ਡ੍ਰਿੰਕਰ",weeklyTxt:"ਲਗਾਤਾਰ 4 ਹਫ਼ਤੇ। ਬੈਜ ਮਿਲਿਆ!",skip:"ਛੱਡੋ",start:"ਚੱਲੋ ਸ਼ੁਰੂ ਕਰੀਏ",live2:"ਲਾਈਵ",final:"ਫ਼ਾਈਨਲ",you:"ਤੁਸੀਂ",pts:"ਅੰਕ",foot:"SWAN Consulting ਦਾ BU111 ਲਈ ਕਾਂਸੈਪਟ ਡੈਮੋ। Coca-Cola ਜਾਂ NBA ਦਾ ਅਧਿਕਾਰਤ ਪ੍ਰੋਡਕਟ ਨਹੀਂ। ਨਮੂਨਾ ਡਾਟਾ।",ob1:"ਇਸ ਹਫ਼ਤੇ ਦੀ ਲੀਗ ਲਈ 6 ਜਾਂ ਘੱਟ ਦਾ Coke ਪੈਕ ਸਕੈਨ ਕਰੋ। ਖ਼ਰੀਦ ਜ਼ਰੂਰੀ ਨਹੀਂ।",ob2:"100 ਕ੍ਰੈਡਿਟ ਵਿੱਚ 8 NBA ਖਿਡਾਰੀ ਚੁਣੋ। ਕਪਤਾਨ ਨੂੰ 2x ਅੰਕ।",ob3:"ਦੋਸਤਾਂ ਨੂੰ ਹਰਾਓ, ਇਨਾਮ ਡਰਾਅ ਵਿੱਚ ਜਾਓ, ਸਟ੍ਰੀਕ ਜਾਰੀ ਰੱਖੋ।",gameNight:"ਗੇਮ ਨਾਈਟ",leagueName:"ਗਰੁੱਪ ਚੈਟ ਲੀਗ",members:"ਮੈਂਬਰ",redeemed:"ਕਾਊਂਟਰ 'ਤੇ ਵਿਖਾਓ",claim:"ਇਨਾਮ ਲਓ"}
-};
+en:{home:"Home",leagues:"Leagues",scan:"Scan",board:"Leaderboard",rewards:"Rewards",profile:"Profile",how:"How to Play",tag:"Free weekly NBA fantasy with your friends.",scanPlay:"SCAN & PLAY",weekPts:"Week pts",seasonRank:"Season rank",streak:"Streak",live:"Live",upcoming:"Upcoming",final:"Final",locks:"Lineup locks in",featured:"Featured matchup",matchups:"This week's matchups",myLeague:"My league",createTeam:"Create team",editTeam:"Edit team",joinLeague:"Join league",createLeague:"Create league",next:"Next",preview:"Team preview",saveTeam:"Submit team",players:"Players",credits:"Credits left",captain:"Captain",vice:"Vice-captain",goLive:"Go live (demo)",week:"Week",season:"Season",claim:"Claim prize",stq:"Skill-testing question",submit:"Submit",spin:"Spin the prize draw",wallet:"Your rewards",invite:"Invite friends",copy:"Copy",scanTitle:"Scan your Coke",scanSub:"Point your camera at the QR code under the cap or on the can.",tapScan:"Tap to scan (demo)",enterCode:"Enter code",demoCode:"Use demo pack code",freeCode:"No purchase necessary: get a free code",unlocked:"Week unlocked!",buildNow:"Build your team",already:"You're already in for this week",won:"You won the week!",signup:"Create your account",cont:"Let's play",skip:"Skip",lang:"Language"},
+fr:{home:"Accueil",leagues:"Ligues",scan:"Scanner",board:"Classement",rewards:"Récompenses",profile:"Profil",how:"Comment jouer",tag:"Fantasy NBA hebdo gratuit avec vos amis.",scanPlay:"SCANNER ET JOUER",weekPts:"Pts semaine",seasonRank:"Rang saison",streak:"Série",live:"En direct",upcoming:"À venir",final:"Final",locks:"Verrouillage dans",featured:"Match vedette",matchups:"Matchs de la semaine",myLeague:"Ma ligue",createTeam:"Créer l'équipe",editTeam:"Modifier",joinLeague:"Joindre",createLeague:"Créer une ligue",next:"Suivant",preview:"Aperçu",saveTeam:"Soumettre",players:"Joueurs",credits:"Crédits restants",captain:"Capitaine",vice:"Vice-capitaine",goLive:"En direct (démo)",week:"Semaine",season:"Saison",claim:"Réclamer le prix",stq:"Question d'habileté",submit:"Valider",spin:"Lancer le tirage",wallet:"Vos récompenses",invite:"Inviter des amis",copy:"Copier",scanTitle:"Scannez votre Coke",scanSub:"Visez le code QR sous le bouchon ou sur la canette.",tapScan:"Toucher pour scanner (démo)",enterCode:"Entrer le code",demoCode:"Code démo",freeCode:"Aucun achat requis : code gratuit",unlocked:"Semaine débloquée!",buildNow:"Créer votre équipe",already:"Vous êtes déjà inscrit cette semaine",won:"Vous avez gagné la semaine!",signup:"Créez votre compte",cont:"On joue",skip:"Passer",lang:"Langue"},
+hi:{home:"होम",leagues:"लीग",scan:"स्कैन",board:"लीडरबोर्ड",rewards:"इनाम",profile:"प्रोफ़ाइल",how:"कैसे खेलें",tag:"दोस्तों के साथ मुफ़्त साप्ताहिक NBA फ़ैंटेसी।",scanPlay:"स्कैन करें और खेलें",weekPts:"हफ़्ते के अंक",seasonRank:"सीज़न रैंक",streak:"स्ट्रीक",live:"लाइव",upcoming:"आने वाले",final:"फ़ाइनल",locks:"लाइनअप लॉक होगा",featured:"मुख्य मैच",matchups:"इस हफ़्ते के मैच",myLeague:"मेरी लीग",createTeam:"टीम बनाएं",editTeam:"टीम बदलें",joinLeague:"लीग से जुड़ें",createLeague:"लीग बनाएं",next:"आगे",preview:"टीम देखें",saveTeam:"टीम जमा करें",players:"खिलाड़ी",credits:"बचे क्रेडिट",captain:"कप्तान",vice:"उप-कप्तान",goLive:"लाइव करें (डेमो)",week:"हफ़्ता",season:"सीज़न",claim:"इनाम लें",stq:"कौशल-परीक्षण प्रश्न",submit:"जमा करें",spin:"इनाम ड्रॉ घुमाएं",wallet:"आपके इनाम",invite:"दोस्तों को बुलाएं",copy:"कॉपी",scanTitle:"अपना Coke स्कैन करें",scanSub:"ढक्कन के नीचे या कैन पर बने QR कोड पर कैमरा लगाएं।",tapScan:"स्कैन के लिए टैप करें (डेमो)",enterCode:"कोड डालें",demoCode:"डेमो पैक कोड",freeCode:"खरीद ज़रूरी नहीं: मुफ़्त कोड लें",unlocked:"हफ़्ता खुल गया!",buildNow:"अपनी टीम बनाएं",already:"आप इस हफ़्ते पहले से शामिल हैं",won:"आपने यह हफ़्ता जीता!",signup:"अपना अकाउंट बनाएं",cont:"चलो खेलें",skip:"छोड़ें",lang:"भाषा"},
+pa:{home:"ਹੋਮ",leagues:"ਲੀਗਾਂ",scan:"ਸਕੈਨ",board:"ਲੀਡਰਬੋਰਡ",rewards:"ਇਨਾਮ",profile:"ਪ੍ਰੋਫ਼ਾਈਲ",how:"ਕਿਵੇਂ ਖੇਡੀਏ",tag:"ਦੋਸਤਾਂ ਨਾਲ ਮੁਫ਼ਤ ਹਫ਼ਤਾਵਾਰੀ NBA ਫ਼ੈਂਟੇਸੀ।",scanPlay:"ਸਕੈਨ ਕਰੋ ਤੇ ਖੇਡੋ",weekPts:"ਹਫ਼ਤੇ ਦੇ ਅੰਕ",seasonRank:"ਸੀਜ਼ਨ ਰੈਂਕ",streak:"ਸਟ੍ਰੀਕ",live:"ਲਾਈਵ",upcoming:"ਆਉਣ ਵਾਲੇ",final:"ਫ਼ਾਈਨਲ",locks:"ਲਾਈਨਅੱਪ ਲਾਕ ਹੋਵੇਗਾ",featured:"ਮੁੱਖ ਮੈਚ",matchups:"ਇਸ ਹਫ਼ਤੇ ਦੇ ਮੈਚ",myLeague:"ਮੇਰੀ ਲੀਗ",createTeam:"ਟੀਮ ਬਣਾਓ",editTeam:"ਟੀਮ ਬਦਲੋ",joinLeague:"ਲੀਗ ਨਾਲ ਜੁੜੋ",createLeague:"ਲੀਗ ਬਣਾਓ",next:"ਅੱਗੇ",preview:"ਟੀਮ ਵੇਖੋ",saveTeam:"ਟੀਮ ਜਮ੍ਹਾਂ ਕਰੋ",players:"ਖਿਡਾਰੀ",credits:"ਬਾਕੀ ਕ੍ਰੈਡਿਟ",captain:"ਕਪਤਾਨ",vice:"ਉਪ-ਕਪਤਾਨ",goLive:"ਲਾਈਵ ਕਰੋ (ਡੈਮੋ)",week:"ਹਫ਼ਤਾ",season:"ਸੀਜ਼ਨ",claim:"ਇਨਾਮ ਲਓ",stq:"ਹੁਨਰ-ਪਰਖ ਸਵਾਲ",submit:"ਜਮ੍ਹਾਂ ਕਰੋ",spin:"ਇਨਾਮ ਡਰਾਅ ਘੁਮਾਓ",wallet:"ਤੁਹਾਡੇ ਇਨਾਮ",invite:"ਦੋਸਤਾਂ ਨੂੰ ਸੱਦੋ",copy:"ਕਾਪੀ",scanTitle:"ਆਪਣਾ Coke ਸਕੈਨ ਕਰੋ",scanSub:"ਢੱਕਣ ਹੇਠਾਂ ਜਾਂ ਕੈਨ 'ਤੇ ਬਣੇ QR ਕੋਡ 'ਤੇ ਕੈਮਰਾ ਲਾਓ।",tapScan:"ਸਕੈਨ ਲਈ ਟੈਪ ਕਰੋ (ਡੈਮੋ)",enterCode:"ਕੋਡ ਪਾਓ",demoCode:"ਡੈਮੋ ਪੈਕ ਕੋਡ",freeCode:"ਖ਼ਰੀਦ ਜ਼ਰੂਰੀ ਨਹੀਂ: ਮੁਫ਼ਤ ਕੋਡ ਲਓ",unlocked:"ਹਫ਼ਤਾ ਖੁੱਲ੍ਹ ਗਿਆ!",buildNow:"ਆਪਣੀ ਟੀਮ ਬਣਾਓ",already:"ਤੁਸੀਂ ਇਸ ਹਫ਼ਤੇ ਪਹਿਲਾਂ ਹੀ ਸ਼ਾਮਲ ਹੋ",won:"ਤੁਸੀਂ ਇਹ ਹਫ਼ਤਾ ਜਿੱਤਿਆ!",signup:"ਆਪਣਾ ਅਕਾਊਂਟ ਬਣਾਓ",cont:"ਚੱਲੋ ਖੇਡੀਏ",skip:"ਛੱਡੋ",lang:"ਭਾਸ਼ਾ"}};
 
-// ---------- data (sample) ----------
-const TEAMS={TOR:["Raptors","#CE1141"],BOS:["Celtics","#007A33"],OKC:["Thunder","#007AC1"],DEN:["Nuggets","#0E2240"],NYK:["Knicks","#F58426"],SAS:["Spurs","#6b7280"],LAL:["Lakers","#552583"]};
-const GAMES=[["TOR","BOS","Tue 7:30 PM ET"],["OKC","DEN","Wed 9:30 PM ET"],["NYK","TOR","Thu 7:30 PM ET"],["SAS","LAL","Sat 8:30 PM ET"]];
-// [name, team, pos, credits, selected-by %, Canadian]
-const P=[
-["Scottie Barnes","TOR","PF",9.5,71,0],["RJ Barrett","TOR","SF",8.5,44,1],["Immanuel Quickley","TOR","PG",8,38,0],["Brandon Ingram","TOR","SF",8.5,35,0],["Jakob Poeltl","TOR","C",7.5,29,0],
-["Jaylen Brown","BOS","SG",9.5,52,0],["Derrick White","BOS","PG",8,31,0],["Payton Pritchard","BOS","PG",7,18,0],
-["Shai Gilgeous-Alexander","OKC","PG",11,83,1],["Chet Holmgren","OKC","C",9,41,0],["Jalen Williams","OKC","SF",8.5,37,0],["Luguentz Dort","OKC","SG",6.5,22,1],
-["Nikola Jokić","DEN","C",11.5,79,0],["Jamal Murray","DEN","PG",9.5,48,1],["Aaron Gordon","DEN","PF",7.5,19,0],
-["Jalen Brunson","NYK","PG",10,57,0],["Karl-Anthony Towns","NYK","C",9.5,46,0],["Mikal Bridges","NYK","SG",8,27,0],["OG Anunoby","NYK","PF",8,24,0],
-["Victor Wembanyama","SAS","C",11,75,0],["De'Aaron Fox","SAS","PG",9,33,0],["Devin Vassell","SAS","SG",7,15,0],
-["Luka Dončić","LAL","PG",11.5,81,0],["LeBron James","LAL","SF",10,62,0],["Austin Reaves","LAL","SG",8,34,0]
-].map((r,i)=>({id:i,n:r[0],t:r[1],pos:r[2],cr:r[3],sel:r[4],ca:!!r[5]}));
-const POS=["PG","SG","SF","PF","C"];
-const FRIENDS=[["Travis","North Side Ballers",1248],["Adam","Maple Buckets",1302],["Riddhi","Six Pack Shooters",1187],["Hannah","The Raptor Effect",1275],["Jaxxon","Brampton Bricklayers",1159]];
-const PRIZES=[["p1",60],["p2",25],["p3",10],["p4",4.5],["p5",0.5]];
+// ===================== DATA (sample) =====================
+const TEAMS={TOR:["Raptors","#CE1141","Toronto"],BOS:["Celtics","#007A33","Boston"],OKC:["Thunder","#007AC1","Oklahoma City"],DEN:["Nuggets","#0E2240","Denver"],NYK:["Knicks","#F58426","New York"],SAS:["Spurs","#5b6168","San Antonio"],LAL:["Lakers","#552583","Los Angeles"]};
+const GAMES=[{a:"TOR",b:"BOS",d:"Tue",tm:"7:30 PM ET",tv:"TSN"},{a:"OKC",b:"DEN",d:"Wed",tm:"9:30 PM ET",tv:"Sportsnet"},{a:"NYK",b:"TOR",d:"Thu",tm:"7:30 PM ET",tv:"TSN"},{a:"SAS",b:"LAL",d:"Sat",tm:"8:30 PM ET",tv:"Sportsnet"}];
+// name, team, pos, credits, sel%, Canadian, jersey, PPG, RPG, APG, SPG, BPG
+const P=[["Shai Gilgeous-Alexander","OKC","PG",11,83,1,2,32.7,5,6.4,1.7,1],["Nikola Jokić","DEN","C",11.5,79,0,15,29.6,12.7,10.2,1.8,.6],["Luka Dončić","LAL","PG",11.5,81,0,77,28.2,8.2,7.7,1.8,.4],["Victor Wembanyama","SAS","C",11,75,0,1,24.3,11,3.7,1.1,3.8],["LeBron James","LAL","SF",10,62,0,23,24.4,7.8,8.2,1,.6],["Jalen Brunson","NYK","PG",10,57,0,11,26,2.9,7.3,.9,.1],["Scottie Barnes","TOR","PF",9.5,71,0,4,19.3,7.7,5.8,1.4,1],["Jaylen Brown","BOS","SG",9.5,52,0,7,22.2,5.8,4.5,1.2,.3],["Jamal Murray","DEN","PG",9.5,48,1,27,21.4,3.9,6,1.4,.5],["Karl-Anthony Towns","NYK","C",9.5,46,0,32,24.4,12.8,3.1,.9,.7],["Chet Holmgren","OKC","C",9,41,0,7,15,8,2,.6,2.2],["De'Aaron Fox","SAS","PG",9,33,0,4,23.5,4.6,6.3,1.5,.4],["RJ Barrett","TOR","SF",8.5,44,1,9,21.7,6.4,5.4,.6,.3],["Brandon Ingram","TOR","SF",8.5,35,0,3,22.2,5.6,5.2,.8,.6],["Jalen Williams","OKC","SF",8.5,37,0,8,21.6,5.3,5.1,1.6,.7],["Immanuel Quickley","TOR","PG",8,38,0,5,17.1,3.8,5.8,.9,.2],["Derrick White","BOS","PG",8,31,0,9,16.4,4.5,4.8,.9,1.2],["Mikal Bridges","NYK","SG",8,27,0,25,17.6,3.2,3.7,1,.5],["OG Anunoby","NYK","PF",8,24,0,8,18,4.6,2.2,1.6,.8],["Austin Reaves","LAL","SG",8,34,0,15,20.2,4.5,5.8,1.1,.3],["Jakob Poeltl","TOR","C",7.5,29,0,19,14.5,9.6,2.8,1,1.2],["Aaron Gordon","DEN","PF",7.5,19,0,32,14.7,4.8,3.2,.6,.3],["Payton Pritchard","BOS","PG",7,18,0,11,14.3,3.8,3.5,.8,.1],["Devin Vassell","SAS","SG",7,15,0,24,16.3,3.9,2.4,1.1,.4],["Luguentz Dort","OKC","SG",6.5,22,1,5,10.1,4.1,1.6,1.1,.4]]
+.map((r,i)=>{const fp=r[7]+r[8]*1.2+r[9]*1.5+(r[10]+r[11])*3-2.2;return{id:i,n:r[0],t:r[1],pos:r[2],cr:r[3],sel:r[4],ca:!!r[5],no:r[6],ppg:r[7],rpg:r[8],apg:r[9],spg:r[10],bpg:r[11],fp:Math.round(fp*10)/10}});
+const POS=[["PG","Point Guard"],["SG","Shooting Guard"],["SF","Small Forward"],["PF","Power Forward"],["C","Center"]];
+const FR=[{n:"Travis",tn:"North Side Ballers",c:"#17408B",s:1248},{n:"Adam",tn:"Maple Buckets",c:"#151515",s:1302},{n:"Riddhi",tn:"Six Pack Shooters",c:"#B5121F",s:1187},{n:"Hannah",tn:"The Raptor Effect",c:"#007A33",s:1275},{n:"Jaxxon",tn:"Brampton Bricklayers",c:"#F58426",s:1159}];
+const SEASON=[["Harman G.","Brampton",2210],["Priya S.","Mississauga",2188],["Liam C.","Toronto",2151],["Simran D.","Brampton",2122],["Noah T.","Hamilton",2097],["Aisha R.","Ottawa",2075],["Kabir M.","Mississauga",2041],["Zoe B.","Toronto",2016],["Rohan P.","Brampton",1990],["Mei L.","Toronto",1968],["Tariq A.","Ottawa",1951],["Jas K.","Mississauga",1937],["Ethan W.","Toronto",1922],["Navi S.","Brampton",1904]];
+const PRIZES=[["10% off a Coke pack","Weekly draw","red",40],["15% off a Coke pack","Weekly draw","red",25],["20% off a Coke pack","Weekly draw","red",12],["Coca-Cola game-night bundle","Weekly draw","blue",10],["Courtside merch drop","Weekly draw","ink",8],["Limited-edition flavour 4-pack","Weekly draw","blue",5]];
+const BASE_SCANS=[["Week 4","Coca-Cola 6 x 355 mL","COKE-4H2K"],["Week 5","Coca-Cola Zero Sugar 591 mL","COKE-5R8M"],["Week 6","Coca-Cola 6 x 355 mL","COKE-6T1Q"]];
 
-// ---------- state ----------
-const KEY="courtside-demo-v1";
-let S={lang:"en",tab:"home",entered:false,streak:3,team:[],cap:null,vc:null,saved:false,sim:0,simDone:false,me:0,others:[],won:false,stq:false,prize:null,coupons:[],ob:true,draftStep:1,filter:"all"};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s,{sim:0})}catch(e){}
+// ===================== STATE =====================
+const KEY="courtside-v2";
+const fresh=()=>({lang:"en",tab:"home",ob:true,user:null,entered:false,streak:3,scans:BASE_SCANS.map(s=>({w:s[0],p:s[1],c:s[2]})),used:[],team:[],cap:null,vc:null,saved:false,step:"pick",pf:"PG",sort:"cr",phase:"pre",me:0,pts:{},oth:[0,0,0,0,0],feed:[],won:false,claimed:false,earned:[],seasonMe:1214,lbView:"week",prevRank:{}});
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+if(S.phase==="live")S.phase="pre";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k];
+const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const app=$("app");
+const mult=id=>id===S.cap?2:id===S.vc?1.5:1;
+const meName=()=>S.user&&S.user.name?S.user.name:"You";
+const fr=i=>{const f=FR[i];return f.n.toLowerCase()===meName().toLowerCase()?Object.assign({},f,{n:"Priya",tn:"Court Vision"}):f};
 
-// ---------- icons ----------
-const I={
-home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
-league:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>',
-team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3.5 3 9.5 0 13M18 5.5c-3 3.5-3 9.5 0 13"/></svg>',
-live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9l5 2-5 2z"/></svg>',
-rewards:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>'};
-const LEAF='<svg class="leaf" width="12" height="12" viewBox="0 0 24 24" aria-label="Canadian player"><path fill="#E41E2B" d="M12 2l1.6 3.4 2-1-.6 4.4 2.6-2 .8 2 3-.6-1 3 1.6 1-5 4 .6 2-4.6-.8V22h-1v-4.6L7 18.2l.6-2-5-4 1.6-1-1-3 3 .6.8-2 2.6 2-.6-4.4 2 1z"/></svg>';
-const initials=n=>n.split(" ").map(w=>w[0]).slice(0,2).join("");
-const av=(n,team,sz)=>`<div class="av" style="background:${TEAMS[team][1]};${sz?`width:${sz}px;height:${sz}px`:""}">${esc(initials(n))}</div>`;
+// ===================== GRAPHICS =====================
+const IC={
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+leagues:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.6"/></svg>',
+scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>',
+board:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V11h5v9M9.5 20V5h5v15M15 20v-6h5v6M3 20h18"/></svg>',
+rewards:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9a2 2 0 0 0 0 4v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5a2 2 0 0 0 0-4V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2.4"/></svg>'};
+const LEAF='<svg class="leaf" width="13" height="13" viewBox="0 0 24 24" aria-label="Canadian"><path fill="#E41D2D" d="M12 2l1.6 3.4 2-1-.6 4.4 2.6-2 .8 2 3-.6-1 3 1.6 1-5 4 .6 2-4.6-.8V22h-1v-4.6L7 18.2l.6-2-5-4 1.6-1-1-3 3 .6.8-2 2.6 2-.6-4.4 2 1z"/></svg>';
+const BALL='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="bg1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a4a"/><stop offset=".6" stop-color="#e2621b"/><stop offset="1" stop-color="#a63f0c"/></radialGradient><pattern id="pb" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="rgba(0,0,0,.18)"/></pattern></defs><circle cx="50" cy="50" r="47" fill="url(#bg1)"/><circle cx="50" cy="50" r="47" fill="url(#pb)"/><g fill="none" stroke="#2a1205" stroke-width="3"><path d="M3 50h94M50 3v94"/><path d="M17 15c16 16 16 54 0 70M83 15c-16 16-16 54 0 70"/></g><ellipse cx="34" cy="26" rx="14" ry="7" fill="#fff" opacity=".25" transform="rotate(-30 34 26)"/></svg>';
+const COURT='<svg viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4"><rect x="10" y="10" width="280" height="280"/><circle cx="150" cy="150" r="46"/><path d="M10 150h280"/><rect x="100" y="10" width="100" height="80"/><circle cx="150" cy="90" r="30"/><path d="M40 10v50a110 110 0 0 0 220 0V10"/></g></svg>';
+const CAN=(fill="#E41D2D")=>`<svg viewBox="0 0 80 150" aria-hidden="true"><rect x="10" y="6" width="60" height="140" rx="10" fill="#c9ccd1"/><rect x="8" y="16" width="64" height="120" rx="8" fill="${fill}"/><path d="M8 84c18-14 46-14 64 4v20H8z" fill="#fff" opacity=".95"/><rect x="58" y="16" width="8" height="120" fill="rgba(0,0,0,.12)"/><text x="40" y="62" text-anchor="middle" font-family="Bebas Neue,Impact" font-size="15" fill="#fff" letter-spacing="1">COURTSIDE</text><rect x="26" y="96" width="28" height="28" rx="3" fill="#151515"/><g fill="#fff"><rect x="29" y="99" width="8" height="8"/><rect x="43" y="99" width="8" height="8"/><rect x="29" y="113" width="8" height="8"/><rect x="43" y="113" width="4" height="4"/></g></svg>`;
+const head=(p,sz)=>`<div class="head" style="${sz?`width:${sz}px;height:${sz}px`:""}"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" fill="${TEAMS[p.t][1]}"/><circle cx="26" cy="20" r="9" fill="rgba(255,255,255,.88)"/><path d="M9 52c2-12 8.5-17 17-17s15 5 17 17z" fill="rgba(255,255,255,.88)"/><path d="M19 52l2-13h10l2 13" fill="${TEAMS[p.t][1]}"/></svg><span class="jn">${p.no}</span></div>`;
+const tb=(k,sz)=>`<div class="tbadge" style="background:${TEAMS[k][1]};${sz?`width:${sz}px;height:${sz}px`:""}">${k}</div>`;
+const initA=(n,c,cls="a")=>`<div class="${cls}" style="background:${c}">${esc(n[0])}</div>`;
 
-// ---------- shell ----------
-function nav(){
-  $("nav").innerHTML=["home","league","team","live","rewards"].map(k=>`<button data-tab="${k}" class="${S.tab===k?"on":""}" aria-label="${esc(t(k))}">${I[k]}<span>${esc(t(k))}</span></button>`).join("");
-}
+// ===================== HELPERS =====================
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2300)}
+function sheet(h){$("sheetIn").innerHTML=h;$("sheet").hidden=false;$("sheetIn").scrollTop=0}
+function close(){$("sheet").hidden=true}
 function go(tab){S.tab=tab;save();render();window.scrollTo(0,0)}
-function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("on"),2200)}
-function sheet(html){$("sheetIn").innerHTML=html;$("sheet").hidden=false}
-function closeSheet(){$("sheet").hidden=true}
-
-// ---------- countdown (demo: lineup locks Tue 7:30 PM, 1d 4h ahead at first open) ----------
 let lockAt;try{lockAt=+localStorage.getItem(KEY+"-lock")}catch(e){}
-if(!lockAt||lockAt<Date.now()){lockAt=Date.now()+((28*60)+12)*60000;try{localStorage.setItem(KEY+"-lock",lockAt)}catch(e){}}
-function cdHTML(){const ms=Math.max(0,lockAt-Date.now());const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
-  return `<div><span>${d}</span><small>${esc(t("d"))}</small></div><div><span>${String(h).padStart(2,"0")}</span><small>${esc(t("h"))}</small></div><div><span>${String(m).padStart(2,"0")}</span><small>${esc(t("m"))}</small></div>`}
-
-// ---------- HOME ----------
-function home(){
-  const gm=GAMES.map(g=>`<div class="game"><div class="tm"><div class="badge" style="background:${TEAMS[g[0]][1]}">${g[0]}</div>${esc(TEAMS[g[0]][0])}</div><div class="mut" style="text-align:center">${esc(g[2])}</div><div class="tm">${esc(TEAMS[g[1]][0])}<div class="badge" style="background:${TEAMS[g[1]][1]}">${g[1]}</div></div></div>`).join("");
-  const cta=!S.entered?`<button class="btn" style="background:#fff;color:var(--red)" data-act="scan">${esc(t("scan"))}</button><button class="mut" style="background:none;color:#fff;opacity:.9;margin-top:8px;width:100%;min-height:36px;text-decoration:underline" data-act="free">${esc(t("free"))}</button>`
-    :`<div class="pill" style="margin-bottom:10px">&#10003; ${esc(t("entered"))}</div><button class="btn" style="background:#fff;color:var(--red)" data-act="draft">${esc(S.saved?t("edit"):t("create"))}</button>`;
-  return `<section class="hero">
-    <svg class="court" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="3"/><path d="M4 50h92M50 4v92M17 17c18 18 18 48 0 66M83 17c-18 18-18 48 0 66" stroke="#fff" stroke-width="3" fill="none"/></svg>
-    <div class="pill">${esc(t("week"))} · ${esc(t("dates"))}</div>
-    <h2>${esc(t("leagueName"))}</h2>
-    <div class="mut" style="color:#ffe3e5">${esc(S.entered?t("lockIn"):t("locked"))}</div>
-    ${S.entered?`<div class="cd" id="cd">${cdHTML()}</div>`:`<div style="height:12px"></div>`}
-    ${cta}
-  </section>
-  <section class="card">
-    <div class="row"><h3 style="margin:0">${esc(t("streak"))}</h3><span class="tag" style="margin-left:auto">${S.streak}/4 ${esc(t("streakTxt"))}</span></div>
-    <div class="streak">${[0,1,2,3].map(i=>`<span class="${i<S.streak?"on":""}"></span>`).join("")}</div>
-    ${S.streak>=4?`<div class="medal" style="margin-top:12px"><svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F5B700"/><path d="M7 12l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg><div><b>${esc(t("weekly"))}</b><div class="mut">${esc(t("weeklyTxt"))}</div></div></div>`:""}
-  </section>
-  <section class="card"><h3>${esc(t("games"))}</h3>${gm}</section>
-  <section class="card"><h3>${esc(t("howT"))}</h3><div class="how"><div><b>1</b>${esc(t("how1"))}</div><div><b>2</b>${esc(t("how2"))}</div><div><b>3</b>${esc(t("how3"))}</div></div></section>`;
-}
-
-// ---------- DRAFT ----------
+if(!lockAt||lockAt<Date.now()){lockAt=Date.now()+(26*60+42)*60000+19000;try{localStorage.setItem(KEY+"-lock",lockAt)}catch(e){}}
+function clock(){const ms=Math.max(0,lockAt-Date.now());const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);const p=n=>String(n).padStart(2,"0");
+  return `<span>${p(h)}<small>HRS</small></span><span>${p(m)}<small>MIN</small></span><span>${p(s)}<small>SEC</small></span>`}
 const cost=()=>S.team.reduce((a,id)=>a+P[id].cr,0);
-const teamCount=tm=>S.team.filter(id=>P[id].t===tm).length;
-function canAdd(p){
-  if(S.team.includes(p.id))return true;
-  if(S.team.length>=8)return false;
-  if(cost()+p.cr>100)return false;
-  if(teamCount(p.t)>=5)return false;
-  const need=POS.filter(x=>!S.team.some(id=>P[id].pos===x)).length;
-  const slots=8-S.team.length;
-  if(need>=slots && S.team.some(id=>P[id].pos===p.pos) && need>0)return false;
-  return true;
+const posN=x=>S.team.filter(id=>P[id].pos===x).length;
+const teamN=k=>S.team.filter(id=>P[id].t===k).length;
+function why(p){ // reason a player can't be added, or ""
+  if(S.team.includes(p.id))return"";
+  if(S.team.length>=8)return"8 players already picked";
+  if(cost()+p.cr>100)return"Not enough credits";
+  if(teamN(p.t)>=5)return"Max 5 from one team";
+  if(posN(p.pos)>=4)return"Max 4 "+p.pos;
+  const need=POS.filter(([x])=>posN(x)===0&&x!==p.pos).length;
+  if(need>8-S.team.length-1)return"Pick at least 1 of every position";
+  return"";
 }
-function draft(){
-  if(!S.entered)return lockedCard();
-  if(S.draftStep===2)return pickCaptains();
-  const left=(100-cost()).toFixed(1);
-  const list=P.filter(p=>S.filter==="all"||p.pos===S.filter).sort((a,b)=>b.cr-a.cr);
-  return `<div class="dbar"><div class="nums"><div><b>${S.team.length}/8</b><small>${esc(t("players"))}</small></div><div><b>${left}</b><small>${esc(t("credits"))}</small></div><div><b>${POS.map(x=>S.team.filter(id=>P[id].pos===x).length).join("·")}</b><small>PG·SG·SF·PF·C</small></div></div>
-    <div class="prog">${Array.from({length:8},(_,i)=>`<i class="${i<S.team.length?"on":""}"></i>`).join("")}</div></div>
-  <div class="tabs">${["all",...POS].map(f=>`<button data-filter="${f}" class="${S.filter===f?"on":""}">${f==="all"?esc(t("all")):f}</button>`).join("")}</div>
-  <div class="card">
-    <div class="row" style="justify-content:space-between;margin-bottom:4px"><span class="mut">${esc(t("perTeam"))}</span><button class="tag" style="font-size:12px;padding:6px 10px" data-act="auto">${esc(t("auto"))}</button></div>
-    ${list.map(p=>{const on=S.team.includes(p.id);const ok=canAdd(p);
-      return `<div class="pl ${on?"sel":""}">${av(p.n,p.t)}<div><div class="nm">${esc(p.n)}${p.ca?LEAF:""}</div><div class="meta">${p.t} · ${p.pos} · Sel by ${p.sel}%</div></div><div class="cr">${p.cr}</div><button class="add ${on?"rm":""}" data-pick="${p.id}" ${ok?"":"disabled"} aria-label="${on?"Remove":"Add"} ${esc(p.n)}">${on?"&minus;":"+"}</button></div>`}).join("")}
-  </div>
-  <div class="sticky"><div class="err" id="err"></div><button class="btn" data-act="next" ${S.team.length===8?"":"disabled"}>${esc(t("next"))}</button></div>`;
-}
-function pickCaptains(){
-  return `<div class="card"><h2>${esc(t("pickC"))}</h2><p class="mut">${esc(t("cx"))}</p>
-  ${S.team.map(id=>{const p=P[id];return `<div class="pl" style="grid-template-columns:40px 1fr auto">${av(p.n,p.t)}<div><div class="nm">${esc(p.n)}</div><div class="meta">${p.t} · ${p.pos} · ${p.cr} cr</div></div><div class="cvc"><button data-c="${id}" class="${S.cap===id?"on":""}" aria-label="Captain ${esc(p.n)}">C</button><button data-v="${id}" class="${S.vc===id?"on":""}" aria-label="Vice-Captain ${esc(p.n)}">VC</button></div></div>`}).join("")}
-  </div>
-  <div class="sticky"><div class="err" id="err"></div><button class="btn" data-act="save" ${S.cap!==null&&S.vc!==null?"":"disabled"}>${esc(t("save"))}</button>
-  <button class="btn ghost" style="margin-top:8px" data-act="back">&larr; ${esc(t("edit"))}</button></div>`;
-}
-function lockedCard(){return `<div class="card" style="text-align:center"><h2>${esc(t("locked"))}</h2><button class="btn" data-act="scan">${esc(t("scan"))}</button><button class="mut" style="background:none;margin-top:10px;min-height:36px;text-decoration:underline" data-act="free">${esc(t("free"))}</button></div>`}
-function autoPick(){
-  // shortcut: greedy pick of one per position then best value; fine for a 25-player demo pool
-  S.team=[];const pool=[...P].sort((a,b)=>b.sel-a.sel);
-  for(const x of POS){const p=pool.find(p=>p.pos===x&&canAdd(p)&&cost()+p.cr<=100-(8-S.team.length-1)*6.5);if(p)S.team.push(p.id)}
-  for(const p of pool){if(S.team.length>=8)break;if(!S.team.includes(p.id)&&canAdd(p)&&cost()+p.cr<=100-(8-S.team.length-1)*6.5)S.team.push(p.id)}
-}
+function weekStatus(i){if(S.phase==="final")return"final";if(S.phase==="live")return i<2?"live":"upcoming";return"upcoming"}
+function ranks(){const all=[{k:"me",n:meName(),tn:S.user&&S.user.team||"Your Team",c:"#E41D2D",w:Math.round(S.me),s:S.seasonMe}].concat(FR.map((_,i)=>{const f=fr(i);return{k:"f"+i,n:f.n,tn:f.tn,c:f.c,w:Math.round(S.oth[i]),s:f.s}}));
+  const byW=S.phase!=="pre"&&S.lbView!=="season";return all.sort((a,b)=>byW?b.w-a.w:b.s-a.s)}
+function barcode(code){let x=0,b="";for(let i=0;i<code.length*5;i++){const w=1+((code.charCodeAt(i%code.length)*(i+7))%3);if(i%2===0)b+=`<rect x="${x}" width="${w}" height="56" fill="#151515"/>`;x+=w+1}return `<svg class="barcode" viewBox="0 0 ${x} 56" preserveAspectRatio="none">${b}</svg>`}
+const friendTeam=i=>{const ids=[];let seed=(i+3)*7;const pool=[...P].sort((a,b)=>((a.id*seed)%13)-((b.id*seed)%13));for(const [x] of POS){const p=pool.find(p=>p.pos===x&&!ids.includes(p.id));if(p)ids.push(p.id)}for(const p of pool){if(ids.length>=8)break;if(!ids.includes(p.id))ids.push(p.id)}return ids};
 
-// ---------- LEAGUE ----------
-function standings(){
-  const me={n:t("you"),tn:"Your Team",season:1214,wk:S.simDone?S.me:Math.round(S.me),me:1};
-  const rows=FRIENDS.map((f,i)=>({n:f[0],tn:f[1],season:f[2],wk:S.simDone||S.sim?Math.round(S.others[i]||0):0}));
-  const all=[me,...rows];
-  const useWk=S.sim>0||S.simDone;
-  all.sort((a,b)=>useWk?b.wk-a.wk:b.season-a.season);
-  return all.map((r,i)=>`<div class="lb ${r.me?"me":""}"><div class="rk">${i+1}</div><div class="av" style="background:${r.me?"#E41E2B":"#15171a"};width:36px;height:36px">${esc(r.n[0])}</div><div><b>${esc(r.n)}</b><div class="mut">${esc(r.tn)}</div></div><div class="pts">${useWk?r.wk:r.season} <span class="mut">${esc(t("pts"))}</span></div></div>`).join("");
-}
-function league(){
-  return `<section class="card"><div class="row"><h2 style="margin:0">${esc(t("leagueName"))}</h2><span class="tag" style="margin-left:auto">6 ${esc(t("members"))}</span></div>
-  <p class="mut">${esc(t("week"))} · ${esc(S.sim||S.simDone?t("thisWeek"):t("standings"))}</p>
-  <div id="lb">${standings()}</div></section>
-  <section class="card"><h3>${esc(t("invite"))}</h3><div class="code"><span>CKE-7Q2X</span><button class="tag" style="font-size:12px;padding:6px 10px" data-act="copy">${esc(t("copy"))}</button></div></section>
-  <section class="card"><div class="row"><div class="badge" style="background:#CE1141;width:40px;height:40px">SF</div><div><h3 style="margin:0">${esc(t("superfan"))}</h3><div class="mut">${esc(t("superTxt"))}</div></div></div>
-  <button class="btn ghost" style="margin-top:12px" data-act="joinsf">${esc(t("join"))} · 12,480</button></section>`;
-}
-
-// ---------- LIVE ----------
-let timer=null;
-function liveTab(){
-  if(!S.saved)return `<div class="card" style="text-align:center"><h2>${esc(t("needTeam"))}</h2><button class="btn" data-act="${S.entered?"draft":"scan"}">${esc(S.entered?t("create"):t("scan"))}</button></div>`;
-  const pts=S.pts||{};
-  const prog=S.simDone?100:Math.round(S.sim*100);
-  const mine=S.team.map(id=>{const p=P[id];const m=id===S.cap?2:id===S.vc?1.5:1;const v=Math.round((pts[id]||0)*m);
-    return `<div class="pl">${av(p.n,p.t)}<div><div class="nm">${esc(p.n)} ${id===S.cap?'<span class="tag">C 2x</span>':id===S.vc?'<span class="tag">VC 1.5x</span>':""}</div><div class="meta">${p.t} · ${p.pos}</div></div><div></div><div class="cr" data-p="${id}">${v}</div></div>`}).join("");
-  return `<section class="card" style="background:var(--ink);color:#fff">
-    <div class="row"><span class="tag" style="background:${S.simDone?"#fff":"var(--red)"};color:${S.simDone?"var(--ink)":"#fff"}">${esc(S.simDone?t("final"):t("live2"))}</span><span class="mut" style="color:#c7cad1;margin-left:auto">${esc(t("gameNight"))} · ${esc(t("week"))}</span></div>
-    <div class="row" style="margin-top:10px;align-items:flex-end"><div class="big" id="myPts">${Math.round(S.me)}</div><div class="mut" style="color:#c7cad1;margin-bottom:4px">${esc(t("pts"))}</div></div>
-    <div class="bar"><i id="pbar" style="width:${prog}%"></i></div>
-    ${!S.sim&&!S.simDone?`<p class="mut" style="color:#c7cad1">${esc(t("simTxt"))}</p><button class="btn" data-act="sim">${esc(t("sim"))}</button>`:""}
-    ${S.simDone&&S.won?`<div class="medal" style="margin-top:12px;color:var(--ink)"><svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F5B700"/><path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="#fff"/></svg><div><b>${esc(t("won"))}</b><div class="mut">${esc(t("wonTxt"))}</div></div></div>
-      <button class="btn" style="margin-top:10px" data-act="${S.prize?"rewards":"stq"}">${esc(S.prize?t("wallet"):t("claim"))}</button>`:""}
+// ===================== PAGES =====================
+function home(){
+  const st=weekStatus(0);
+  const g=GAMES[0];
+  const live=S.phase==="live"||S.phase==="final";
+  const scoreA=live?Math.round(58+S.prog*52):0,scoreB=live?Math.round(55+S.prog*49):0;
+  const r=ranks();const myR=r.findIndex(x=>x.k==="me")+1;
+  const top=r.slice(0,4);
+  return `<section class="hero grain">
+    <div class="diag halftone"></div><div class="court">${COURT}</div><div class="ball">${BALL}</div>
+    <div class="inner">
+      <span class="stk white">${esc(t("week"))} 7 · Dec 6 to 12</span>
+      <h1>COURT<br>SIDE</h1>
+      <p>${esc(t("tag"))}</p>
+      ${S.entered?`<button class="btn white big" data-go="team">${esc(S.saved?t("editTeam"):t("createTeam"))}</button>`:`<button class="btn white big" data-go="scan">${IC.scan.replace('<svg','<svg width="26" height="26"')} ${esc(t("scanPlay"))}</button>`}
+      <div class="chips"><div class="chip"><b class="num">${Math.round(S.me)}</b><span>${esc(t("weekPts"))}</span></div><div class="chip"><b>#${S.phase==="final"&&S.won?19:27}</b><span>${esc(t("seasonRank"))}</span></div><div class="chip"><b>${S.streak}/4</b><span>${esc(t("streak"))}</span></div></div>
+    </div></section>
+  <div class="cols"><div>
+  <section class="feat grain"><svg class="lines" viewBox="0 0 400 200" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="2"><circle cx="200" cy="100" r="50"/><path d="M200 0v200"/><rect x="0" y="50" width="70" height="100"/><rect x="330" y="50" width="70" height="100"/></g></svg>
+    <div class="row" style="position:relative;margin-bottom:10px"><span class="status ${st}">${esc(st==="live"?"Q3 · "+t("live"):st==="final"?t("final"):t("featured"))}</span><span class="sp mut" style="color:#bbb">${g.d} ${g.tm} · ${g.tv}</span></div>
+    <div class="sb"><div class="tm">${tb(g.a,52)}<b>${TEAMS[g.a][0]}</b></div>
+      <div>${live?`<div class="score num" id="hs">${scoreA}<span style="color:#666"> : </span>${scoreB}</div>`:`<div class="mut" style="color:#aaa;font-weight:800;font-size:11px;letter-spacing:.08em">${esc(t("locks").toUpperCase())}</div><div class="clock" id="clk">${clock()}</div>`}</div>
+      <div class="tm">${tb(g.b,52)}<b>${TEAMS[g.b][0]}</b></div></div>
   </section>
-  <section class="card"><h3>${esc(t("team"))}</h3>${mine}</section>
-  <section class="card"><h3>${esc(t("standings"))}</h3><div id="lb">${standings()}</div></section>
-  <section class="card"><h3>Play-by-play</h3><div class="feed" id="feed">${(S.feed||[]).map(f=>`<p>${esc(f)}</p>`).join("")}</div></section>`;
+  <div class="sec"><h2>${esc(t("matchups"))}</h2><span class="mut">4 games</span></div>
+  <div class="mrow">${GAMES.map((g,i)=>{const s=weekStatus(i);return `<article class="mc" style="border-top-color:${s==="live"?"var(--red)":"var(--blue)"}">
+     <div class="row"><span class="status ${s}">${esc(s==="live"?t("live"):s==="final"?t("final"):t("upcoming"))}</span><span class="sp mut">${g.tv}</span></div>
+     <div class="teams"><div>${tb(g.a)}${TEAMS[g.a][0]}</div><div class="vs">VS</div><div>${tb(g.b)}${TEAMS[g.b][0]}</div></div>
+     <div class="when"><span>${g.d} · ${g.tm}</span><span>${P.filter(p=>p.t===g.a||p.t===g.b).length} players</span></div></article>`}).join("")}</div>
+  </div><div>
+  <section class="card"><div class="row" style="margin-bottom:8px"><h3 style="margin:0">${esc(t("myLeague"))}: Group Chat League</h3><span class="sp stk ${S.phase==="live"?"red":"blue"}">${S.phase==="live"?"LIVE":S.phase==="final"?"FINAL":"OPEN"}</span></div>
+    ${top.map((x,i)=>`<div class="mini ${x.k==="me"?"me":""}"><span class="r">${i+1}</span>${initA(x.n,x.c)}<div><b>${esc(x.n)}</b><div class="mut">${esc(x.tn)}</div></div><span class="p">${S.phase==="pre"?x.s:x.w}</span></div>`).join("")}
+    ${myR>4?`<div class="mini me"><span class="r">${myR}</span>${initA(meName(),"#E41D2D")}<div><b>${esc(meName())}</b></div><span class="p">${S.phase==="pre"?S.seasonMe:Math.round(S.me)}</span></div>`:""}
+    <button class="btn ghost" style="margin-top:12px" data-go="board">${esc(t("board"))}</button></section>
+  <section class="promo grain halftone"><span class="stk gold">This week</span><h3>Win your league, spin for Coke rewards</h3><p style="margin:0;max-width:22ch;font-size:13px;font-weight:600">10 to 20% off packs, game-night bundles, merch and limited flavours.</p><div class="can">${CAN()}</div></section>
+  <section class="card"><div class="row"><h3 style="margin:0">${esc(t("how"))}</h3><button class="sp" style="color:var(--red);font-weight:800;font-size:13px" data-go="how">See all</button></div>
+    <div class="how3" style="margin-top:10px"><div><b>1</b>Scan a Coke</div><div><b>2</b>Draft 8 players</div><div><b>3</b>Beat your friends</div></div></section>
+  </div></div>`;
+}
+
+function scanPage(){
+  return `<div class="sec"><h2>${esc(t("scanTitle"))}</h2></div>
+  <div class="cols"><div>
+  <div class="vf"><div class="can">${CAN()}</div><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><div class="line"></div></div><p style="text-align:center;font-weight:700;margin:-4px 0 12px">${esc(t("scanSub"))}</p>
+  <button class="btn big" data-act="tapscan">${esc(t("tapScan"))}</button>
+  <p class="mut" style="text-align:center">Your phone camera can also scan the QR on the pack. It opens Courtside and fills in the code.</p>
+  </div><div>
+  <section class="card"><label class="lbl" for="code">${esc(t("enterCode"))}</label><input class="inp" id="code" placeholder="COKE-W7" autocomplete="off" style="text-transform:uppercase"><div class="err" id="cerr"></div>
+    <button class="btn" data-act="redeem">${esc(t("enterCode"))}</button>
+    <button class="btn ghost" style="margin-top:8px" data-act="demo">${esc(t("demoCode"))}</button>
+    <button style="display:block;margin:12px auto 0;font-weight:700;font-size:13px;text-decoration:underline;color:var(--blue);min-height:36px" data-act="free">${esc(t("freeCode"))}</button></section>
+  <section class="card"><h3>Eligible products</h3><p class="mut" style="margin:0">Any Coca-Cola product sold in packs of 6 or fewer: Coca-Cola, Coca-Cola Zero Sugar, Diet Coke and more.</p></section>
+  <section class="card"><h3>Fair play</h3><ul class="rules mut" style="margin:0;padding-left:18px"><li>Every code works once and is tied to your account.</li><li>One entry and one league per account each week.</li><li>No purchase necessary: free codes are available.</li><li>Prizes need a correct skill-testing question.</li></ul></section>
+  </div></div>`;
+}
+function unlockSheet(code){
+  const first=!S.entered;
+  if(first){S.entered=true;S.streak=Math.min(4,S.streak+1);S.scans.push({w:"Week 7",p:/^FREE/.test(code)?"Free entry code":"Coca-Cola 6 x 355 mL",c:code});S.used.push(code)}
+  save();render();
+  const rays=[0,45,90,135,180,225,270,315].map(a=>`<i style="--a:${a}deg"></i>`).join("");
+  sheet(`<div class="ok"><div class="burst">${rays}<div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+    <h2 class="hd" style="font-size:44px;margin:0">${esc(first?t("unlocked"):t("already"))}</h2>
+    <div class="prod"><div style="width:44px">${CAN()}</div><div><b>${/^FREE/.test(code)?"Free entry code":"Coca-Cola 6 x 355 mL"}</b><div class="mut">Code ${esc(code)} · ${esc(t("week"))} 7</div></div><span class="sp stk red">+1</span></div>
+    ${S.streak>=4?`<div class="prod" style="background:#fff6d9"><svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F4B400"/><path d="M12 5l2 4.2 4.6.6-3.3 3.2.8 4.6L12 15.4 7.9 17.6l.8-4.6L5.4 9.8 10 9.2z" fill="#fff"/></svg><div><b>Weekly+ Coke drinker</b><div class="mut">4 weeks in a row. Badge unlocked.</div></div></div>`:""}
+    <button class="btn big" data-act="toTeam">${esc(t("buildNow"))}</button></div>`);
+}
+
+function teamPage(){
+  if(!S.entered)return `<div class="card" style="text-align:center"><div style="width:70px;margin:0 auto 10px">${CAN()}</div><h2 class="hd" style="font-size:38px;margin:0 0 6px">Scan to unlock this week</h2><p class="mut">Scan any Coke pack of 6 or fewer, or get a free code.</p><button class="btn big" data-go="scan">${esc(t("scanPlay"))}</button></div>`;
+  if(S.step==="cvc")return cvcPage();
+  if(S.step==="preview")return previewPage();
+  const left=(100-cost()).toFixed(1);
+  let list=P.filter(p=>p.pos===S.pf);
+  list.sort((a,b)=>S.sort==="cr"?b.cr-a.cr:S.sort==="fp"?b.fp-a.fp:b.sel-a.sel);
+  const teams=Object.keys(TEAMS).filter(k=>teamN(k)).map(k=>`<span>${k} ${teamN(k)}</span>`).join("");
+  return `<div class="dhead"><div class="dnums"><div><b>${S.team.length}<span style="opacity:.5">/8</span></b><small>${esc(t("players"))}</small></div><div><b>${left}</b><small>${esc(t("credits"))}</small></div><div><b>${POS.filter(([x])=>posN(x)>0).length}<span style="opacity:.5">/5</span></b><small>Positions</small></div></div>
+    <div class="segs">${Array.from({length:8},(_,i)=>`<i class="${i<S.team.length?"on":""}"></i>`).join("")}</div>
+    <div class="tcount">${teams||'<span>Max 5 players from one team</span>'}</div></div>
+  <div class="ptabs">${POS.map(([x])=>`<button data-pf="${x}" class="${S.pf===x?"on":""}">${x} (${posN(x)})<small>1 to 4</small></button>`).join("")}</div>
+  <div class="pinfo"><span>Pick 1 to 4 ${esc(POS.find(p=>p[0]===S.pf)[1])}s</span><div class="sorts">${[["cr","Credits"],["fp","Avg pts"],["sel","Sel %"]].map(([k,l])=>`<button data-sort="${k}" class="${S.sort===k?"on":""}">${l}</button>`).join("")}</div></div>
+  <div class="plist">${list.map(p=>{const on=S.team.includes(p.id),w=why(p);
+    return `<div class="pc ${on?"sel":w?"dim":""}">${head(p)}<button data-info="${p.id}" style="text-align:left;min-height:44px"><div class="nm">${esc(p.n)}${p.ca?LEAF:""}</div><div class="meta">${p.t} · Sel by ${p.sel}% · ${p.cr} cr</div></button><div class="fp"><b>${p.fp}</b><small>AVG PTS</small></div><button class="addb ${on?"rm":""}" data-pick="${p.id}" ${!on&&w?`disabled title="${esc(w)}"`:""} aria-label="${on?"Remove":"Add"} ${esc(p.n)}">${on?"&minus;":"+"}</button></div>`}).join("")}</div>
+  <div class="row" style="justify-content:space-between;margin:10px 2px"><button style="font-weight:800;color:var(--blue);font-size:13px;min-height:40px" data-act="auto">Quick pick for me</button>${S.team.length?`<button style="font-weight:800;color:var(--red);font-size:13px;min-height:40px" data-act="clear">Clear team</button>`:""}</div>
+  <div class="dfoot"><button class="btn dark" data-act="preview" ${S.team.length?"":"disabled"}>${esc(t("preview"))}</button><button class="btn" data-act="next" ${S.team.length===8?"":"disabled"}>${esc(t("next"))}</button></div>`;
+}
+function courtView(ids,showCV){
+  const rows=[["C","PF"],["SF"],["SG","PG"]];
+  return `<div class="court wood grain"><svg class="mk" viewBox="0 0 300 380" preserveAspectRatio="none"><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"><rect x="8" y="8" width="284" height="364" rx="6"/><rect x="95" y="8" width="110" height="110"/><circle cx="150" cy="118" r="38"/><path d="M30 8v60a120 120 0 0 0 240 0V8M8 372h284"/><circle cx="150" cy="372" r="44"/></g></svg>
+   ${rows.map(r=>`<div class="rowp">${ids.filter(id=>r.includes(P[id].pos)).sort((a,b)=>r.indexOf(P[a].pos)-r.indexOf(P[b].pos)).map(id=>{const p=P[id];return `<div class="pp"><div style="position:relative">${head(p,56)}${showCV&&id===S.cap?'<span class="cv">C</span>':""}${showCV&&id===S.vc?'<span class="cv v">VC</span>':""}</div><b>${esc(p.n.split(" ").slice(-1)[0])}</b><small>${p.pos} · ${p.cr}</small></div>`}).join("")}</div>`).join("")}</div>`;
+}
+function previewPage(){
+  return `<div class="sec"><h2>${esc(t("preview"))}</h2><button data-act="backPick">Edit</button></div>
+  ${courtView(S.team,true)}
+  <div class="row mut" style="justify-content:space-between;margin:0 2px 12px"><span>${S.team.length}/8 players</span><span>${(100-cost()).toFixed(1)} credits left</span></div>
+  <div class="dfoot"><button class="btn dark" data-act="backPick">Back</button><button class="btn" data-act="next" ${S.team.length===8?"":"disabled"}>${esc(t("next"))}</button></div>`;
+}
+function cvcPage(){
+  const ids=[...S.team].sort((a,b)=>P[b].fp-P[a].fp);
+  return `<div class="sec"><h2>Pick C & VC</h2><button data-act="backPick">Edit team</button></div>
+  <div class="cvx"><div style="background:var(--red)"><b>C · 2X</b><span style="font-size:13px;font-weight:600">${esc(t("captain"))} scores double points</span></div><div style="background:var(--blue)"><b>VC · 1.5X</b><span style="font-size:13px;font-weight:600">${esc(t("vice"))} scores 1.5 times</span></div></div>
+  <div class="plist">${ids.map(id=>{const p=P[id];return `<div class="cvr">${head(p)}<div><div class="nm" style="font-weight:800">${esc(p.n)}</div><div class="mut">${p.t} · ${p.pos} · ${p.fp} avg</div></div>
+    <button class="cvb ${S.cap===id?"on":""}" data-c="${id}" aria-label="Captain ${esc(p.n)}">C<small>${Math.max(3,Math.round(p.sel*.45))}%</small></button><button class="cvb v ${S.vc===id?"on":""}" data-v="${id}" aria-label="Vice-captain ${esc(p.n)}">VC<small>${Math.max(2,Math.round(p.sel*.3))}%</small></button></div>`}).join("")}</div>
+  <p class="mut" style="margin:8px 2px">% shows how many players picked them as C or VC this week.</p>
+  <div class="dfoot"><button class="btn dark" data-act="preview">${esc(t("preview"))}</button><button class="btn" data-act="saveTeam" ${S.cap!==null&&S.vc!==null?"":"disabled"}>${esc(t("saveTeam"))}</button></div>`;
+}
+
+function leaguesPage(){
+  const r=ranks();
+  return `<div class="sec"><h2>${esc(t("leagues"))}</h2></div>
+  <div class="cols"><div>
+  <section class="card"><div class="lg"><div class="ic" style="background:var(--red)">GC</div><div><h3 style="margin:0">Group Chat League</h3><div class="mut">Private · Free-for-all · 6/12 players</div></div><span class="stk ${S.phase==="live"?"red":S.phase==="final"?"":"blue"}">${S.phase==="live"?"LIVE":S.phase==="final"?"FINAL":"OPEN"}</span></div>
+    <div class="codebox"><div><div class="mut" style="font-weight:700">Invite code</div><b>CKE-7Q2X</b></div><button class="btn" style="width:auto;padding:0 16px;min-height:42px" data-act="copy">${esc(t("copy"))}</button></div>
+    <div class="mut" style="font-weight:700;margin:12px 0 4px">Members · tap to view their team</div>
+    ${r.map((x,i)=>`<button class="mini ${x.k==="me"?"me":""}" style="width:100%;text-align:left" data-team="${x.k}"><span class="r">${i+1}</span>${initA(x.n,x.c)}<div><b>${esc(x.n)}</b><div class="mut">${esc(x.tn)}</div></div><span class="p">${S.phase==="pre"?x.s:x.w}</span></button>`).join("")}
+    <div class="row" style="gap:10px;margin-top:12px"><button class="btn" data-act="share">${esc(t("invite"))}</button><button class="btn ghost" data-go="${S.saved?"board":"team"}">${S.saved?esc(t("board")):esc(t("createTeam"))}</button></div></section>
+  </div><div>
+  <section class="card"><h3>Invitations</h3><div class="lg"><div class="ic" style="background:var(--blue)">BB</div><div><b>Brampton Ballers</b><div class="mut">From Riddhi's cousin Harman · 9/12</div></div><button class="pill" data-act="decline">Decline</button></div>
+    <p class="mut" style="margin:10px 0 0">You can be in one league per account. Leave Group Chat League first to accept.</p></section>
+  <section class="card"><h3>Friends' leagues</h3>
+    ${[["SH","Sheridan Hoopers","Adam is in this league","7/12","OPEN","var(--ink)"],["MM","Mississauga Midnight","Hannah is in this league","12/12","FULL","#007A33"]].map(l=>`<div class="lg" style="padding:8px 0;border-top:1px solid var(--line)"><div class="ic" style="background:${l[5]}">${l[0]}</div><div><b>${l[1]}</b><div class="mut">${l[2]} · ${l[3]}</div></div><span class="stk ${l[4]==="FULL"?"":"blue"}">${l[4]}</span></div>`).join("")}</section>
+  <section class="card"><h3>${esc(t("createLeague"))}</h3><p class="mut" style="margin-top:0">Name it, pick 4 to 12 players, share the code in your group chat. One league per account.</p><button class="btn dark" data-act="createLg">${esc(t("createLeague"))}</button></section>
+  </div></div>`;
+}
+
+let timer=null;
+function boardPage(){
+  const r=ranks();const pre=S.phase==="pre";
+  const me=r.findIndex(x=>x.k==="me");
+  if(S.lbView==="season")return seasonBoard();
+  const top3=[r[1],r[0],r[2]];const hs=[120,150,100];const cols=["#17408B","#E41D2D","#151515"];
+  const rival=r.find(x=>x.k!=="me");
+  return `<div class="sec"><h2>${esc(t("board"))}</h2><span class="status ${S.phase==="live"?"live":""}">${S.phase==="live"?t("live"):S.phase==="final"?t("final"):"Week 7"}</span></div>
+  <div class="seg"><button data-lb="week" class="on">${esc(t("week"))} 7</button><button data-lb="season">${esc(t("season"))}</button></div>
+  <div class="cols"><div>
+  ${S.saved&&pre?`<section class="card dark grain"><h3 style="font-family:var(--hd);font-weight:400;font-size:30px;margin:0">Game night</h3><p class="mut" style="color:#bbb;margin:4px 0 12px">Watch your players score in real time. Demo: results are simulated.</p><button class="btn big" data-act="sim">${esc(t("goLive"))}</button></section>`:""}
+  ${!S.saved?`<section class="card" style="text-align:center"><h3>Submit a team to join the week</h3><button class="btn" data-go="${S.entered?"team":"scan"}">${S.entered?esc(t("createTeam")):esc(t("scanPlay"))}</button></section>`:""}
+  ${S.saved&&!pre?`<section class="card dark grain"><div class="row"><span class="status ${S.phase==="live"?"live":""}">${S.phase==="live"?"LIVE · Game night":"FINAL"}</span><span class="sp mut" style="color:#bbb">Rank <b class="num" style="font-size:22px;color:#fff" id="myRank">#${me+1}</b></span></div>
+     <div class="row" style="align-items:flex-end;margin-top:8px"><span class="big num" id="myPts">${Math.round(S.me)}</span><span class="mut" style="color:#bbb;margin-bottom:10px">pts</span></div>
+     <div class="pbar"><i id="pb" style="width:${S.phase==="final"?100:Math.round(S.prog*100)}%"></i></div>
+     ${S.phase==="final"&&S.won?`<div class="prod" style="color:var(--ink);margin-top:14px"><svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F4B400"/><path d="M8 5h8v4a4 4 0 0 1-8 0zM10 15h4v3h-4z" fill="#fff"/></svg><div><b>${esc(t("won"))}</b><div class="mut">League winners enter this week's prize draw.</div></div></div>
+     <button class="btn big" data-act="${S.claimed?"toRewards":"claim"}">${S.claimed?esc(t("wallet")):esc(t("claim"))}</button>`:""}</section>`:""}
+  <section class="card"><div class="podium">${top3.map((x,i)=>`<div class="pd"><div class="pa" style="background:${x.c}">${esc(x.n[0])}</div><b style="font-size:13px">${esc(x.n)}</b><div class="st" style="height:${hs[i]}px;background:${cols[i]}"><span>${[2,1,3][i]}</span><b class="num">${pre?x.s:x.w}</b></div></div>`).join("")}</div></section>
+  </div><div>
+  <section class="card"><div id="lbl">${lbRows(r)}</div></section>
+  ${S.saved&&rival?`<section class="card"><h3>Head to head</h3><div class="vs2"><div><b class="num" id="h1">${pre?S.seasonMe:Math.round(S.me)}</b>${esc(meName())}</div><div class="mut" style="font-family:var(--hd);font-size:24px">VS</div><div><b class="num" id="h2">${pre?FR[1].s:Math.round(S.oth[1])}</b>${esc(fr(1).n)}</div></div>
+    <div class="hbar" id="hb">${hb()}</div></section>`:""}
+  ${S.phase!=="pre"?`<section class="card"><h3>Play-by-play</h3><div class="feed" id="feed">${S.feed.map(f=>`<p>${esc(f[0])}<b>+${f[1]}</b></p>`).join("")}</div></section>`:""}
+  </div></div>`;
+}
+const hb=()=>{const a=S.phase==="pre"?S.seasonMe:S.me,b=S.phase==="pre"?FR[1].s:S.oth[1];const p=a+b?Math.round(a/(a+b)*100):50;return `<i style="width:${p}%;background:var(--red)"></i><i style="width:${100-p}%;background:var(--ink)"></i>`};
+function lbRows(r){return r.map((x,i)=>{const prev=S.prevRank[x.k];const mv=prev&&S.phase!=="pre"?prev-(i+1):0;
+  return `<div class="lbr ${x.k==="me"?"me":""}"><span class="rk">${i+1}</span><span class="mv ${mv>0?"up":mv<0?"dn":""}">${mv>0?"▲"+mv:mv<0?"▼"+(-mv):"–"}</span>${initA(x.n,x.c)}<div><b>${esc(x.n)}</b><div class="mut">${esc(x.tn)}</div></div><span class="pts num">${S.phase==="pre"?x.s:x.w}</span></div>`}).join("")}
+function seasonBoard(){
+  const meS=S.seasonMe+(S.phase==="final"?Math.round(S.me):0);
+  const rows=SEASON.map(s=>({n:s[0],c:s[1],p:s[2]}));
+  const myRank=S.phase==="final"?19:27;
+  return `<div class="sec"><h2>${esc(t("board"))}</h2><span class="mut">Ontario</span></div>
+  <div class="seg"><button data-lb="week">${esc(t("week"))} 7</button><button data-lb="season" class="on">${esc(t("season"))}</button></div>
+  <div class="cols"><div>
+  <section class="raps grain halftone"><span class="stk red">Season prize</span><h3>Top 12 compete for Raptors season tickets</h3><p style="margin:0 0 10px;font-size:13px;color:#ccc">Season points add up every week. The top 12 at the end of the regular season play a final week for 2 season tickets.</p>
+    <div class="row"><span class="big num" style="font-size:54px">#${myRank}</span><span class="mut" style="color:#bbb">${meS} pts · ${SEASON[11][2]-meS} pts to the top 12</span></div></section>
+  </div><div>
+  <section class="card">${rows.map((x,i)=>`<div class="lbr ${i===12?"cut":""}"><span class="rk">${i+1}</span><span class="mv">${i<12?'<svg width="14" height="14" viewBox="0 0 24 24"><path fill="#F4B400" d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/></svg>':""}</span>${initA(x.n,["#17408B","#E41D2D","#151515"][i%3])}<div><b>${esc(x.n)}</b><div class="mut">${x.c}</div></div><span class="pts num">${x.p}</span></div>`).join("")}
+   <div class="lbr me"><span class="rk">${myRank}</span><span class="mv"></span>${initA(meName(),"#E41D2D")}<div><b>${esc(meName())}</b><div class="mut">${esc(S.user&&S.user.city||"Brampton")}</div></div><span class="pts num">${meS}</span></div>
+   <p class="mut" style="margin:10px 0 0">Dashed line: top 12 cut-off. Sample standings.</p></section>
+  </div></div>`;
 }
 function startSim(){
-  S.pts={};S.feed=[];S.me=0;S.sim=0.001;S.simDone=false;S.won=false;S.prize=null;S.stq=false;
-  // targets: weekly fantasy points per player
-  const tgt={};S.team.forEach(id=>tgt[id]=P[id].cr*6+Math.random()*10);
-  const final=S.team.reduce((a,id)=>a+tgt[id]*(id===S.cap?2:id===S.vc?1.5:1),0);
-  const f=[0.93,0.87,0.82,0.76,0.7].sort(()=>Math.random()-.5);
-  S.othersT=f.map(x=>final*x);S.others=[0,0,0,0,0];
-  const acts=[["scores a three",3],["hits a jumper",2],["grabs a rebound",1.2],["dishes an assist",1.5],["gets a steal",3],["swats a block",3],["drives for a layup",2],["and-one!",3]];
-  let step=0;const steps=40;save();render();
-  timer=setInterval(()=>{
-    step++;S.sim=step/steps;
-    S.team.forEach(id=>{const add=tgt[id]/steps*(0.6+Math.random()*0.8);S.pts[id]=Math.min(tgt[id],(S.pts[id]||0)+add)});
-    if(step===steps)S.team.forEach(id=>S.pts[id]=tgt[id]);
-    S.me=S.team.reduce((a,id)=>a+S.pts[id]*(id===S.cap?2:id===S.vc?1.5:1),0);
-    S.others=S.othersT.map(x=>x*S.sim);
-    const id=S.team[Math.floor(Math.random()*8)],a=acts[Math.floor(Math.random()*acts.length)];
-    const m=id===S.cap?2:id===S.vc?1.5:1;
-    S.feed.unshift(`${P[id].n} ${a[0]}  +${(a[1]*m).toFixed(1)}`);S.feed=S.feed.slice(0,30);
-    if(step>=steps){clearInterval(timer);timer=null;S.simDone=true;S.sim=0;S.me=Math.round(S.me);S.others=S.others.map(Math.round);S.won=true;save();render();return}
-    // light update without full re-render
-    const mp=$("myPts");if(mp)mp.textContent=Math.round(S.me);
-    const pb=$("pbar");if(pb)pb.style.width=Math.round(S.sim*100)+"%";
-    S.team.forEach(i=>{const el=document.querySelector(`[data-p="${i}"]`);if(el)el.textContent=Math.round(S.pts[i]*(i===S.cap?2:i===S.vc?1.5:1))});
-    const lb=$("lb");if(lb)lb.innerHTML=standings();
-    const fd=$("feed");if(fd)fd.innerHTML=S.feed.map(x=>`<p>${esc(x)}</p>`).join("");
-  },250);
+  if(timer)return;
+  S.phase="live";S.pts={};S.feed=[];S.me=0;S.prog=0;S.won=false;S.claimed=false;
+  S.prevRank={};ranks().forEach((x,i)=>S.prevRank[x.k]=i+1);
+  const tgt={};S.team.forEach(id=>tgt[id]=P[id].fp*3*(0.85+Math.random()*.4));
+  const fin=S.team.reduce((a,id)=>a+tgt[id]*mult(id),0);
+  const f=[0.93,0.86,0.97,0.8,0.74];S.othT=f.map(x=>fin*x);S.oth=[0,0,0,0,0];
+  const acts=[["drains a three",3],["hits the jumper",2],["grabs the board",1.2],["finds the open man",1.5],["picks his pocket",3],["sends it back",3],["finishes the layup",2],["and-one!",3],["throws it down",2]];
+  let n=0;const N=44;save();render();
+  timer=setInterval(()=>{n++;S.prog=n/N;
+    S.team.forEach(id=>{S.pts[id]=Math.min(tgt[id],(S.pts[id]||0)+tgt[id]/N*(0.5+Math.random()));if(n===N)S.pts[id]=tgt[id]});
+    S.me=S.team.reduce((a,id)=>a+S.pts[id]*mult(id),0);
+    // friends lead early, user surges late
+    S.oth=S.othT.map((x,i)=>x*Math.min(1,S.prog*(1.12-i*.02)+(i===2?.04:0)));
+    const id=S.team[Math.floor(Math.random()*S.team.length)],a=acts[Math.floor(Math.random()*acts.length)];
+    S.feed.unshift([P[id].n+" "+a[0]+(mult(id)>1?` (${id===S.cap?"C":"VC"})`:""),(a[1]*mult(id)).toFixed(1)]);S.feed=S.feed.slice(0,30);
+    if(n>=N){clearInterval(timer);timer=null;S.phase="final";S.me=Math.round(S.me);S.oth=S.othT.map(Math.round);S.won=ranks()[0].k==="me";S.prog=1;save();render();toast(S.won?t("won"):"Final");return}
+    if(S.tab==="board"&&S.lbView!=="season"){
+      const r=ranks();const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};
+      set("myPts",Math.round(S.me));set("myRank","#"+(r.findIndex(x=>x.k==="me")+1));set("h1",Math.round(S.me));set("h2",Math.round(S.oth[1]));
+      const pb=$("pb");if(pb)pb.style.width=Math.round(S.prog*100)+"%";
+      const l=$("lbl");if(l)l.innerHTML=lbRows(r);const h=$("hb");if(h)h.innerHTML=hb();
+      const fd=$("feed");if(fd)fd.innerHTML=S.feed.map(f=>`<p>${esc(f[0])}<b>+${f[1]}</b></p>`).join("");
+    } else if(S.tab==="home"){const hs=$("hs");if(hs)hs.innerHTML=`${Math.round(58+S.prog*52)}<span style="color:#666"> : </span>${Math.round(55+S.prog*49)}`}
+  },260);
 }
 
-// ---------- REWARDS ----------
-function barcode(code){let x=0,bars="";for(let i=0;i<code.length*4;i++){const w=1+((code.charCodeAt(i%code.length)*(i+3))%3);if(i%2===0)bars+=`<rect x="${x}" y="0" width="${w}" height="54" fill="#15171a"/>`;x+=w+1}
-  return `<svg class="barcode" viewBox="0 0 ${x} 54" preserveAspectRatio="none" width="100%">${bars}</svg>`}
-function rewards(){
-  const cps=S.coupons.length?S.coupons.map(c=>`<div class="coupon" style="margin-bottom:10px"><div class="row"><div><div class="off">${esc(t(c.k))}</div><div class="mut">${esc(t("redeemed"))} · Coke packs of 6 or fewer</div></div></div>${barcode(c.code)}<div class="mut" style="text-align:center;letter-spacing:.2em">${esc(c.code)}</div></div>`).join(""):`<p class="mut">${esc(t("none"))}</p>`;
-  return `<section class="card"><h2>${esc(t("wallet"))}</h2>${cps}</section>
-  <section class="card"><div class="row"><h3 style="margin:0">${esc(t("streak"))}</h3><span class="tag" style="margin-left:auto">${S.streak}/4</span></div>
-  <div class="streak">${[0,1,2,3].map(i=>`<span class="${i<S.streak?"on":""}"></span>`).join("")}</div>
-  ${S.streak>=4?`<div class="medal" style="margin-top:12px"><svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F5B700"/><path d="M7 12l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg><div><b>${esc(t("weekly"))}</b><div class="mut">${esc(t("weeklyTxt"))}</div></div></div>`:""}</section>
-  <section class="card"><h3>${esc(t("prizes"))}</h3><div class="ladder">${PRIZES.map((p,i)=>`<div><b>${i+1}</b><span>${esc(t(p[0]))}</span></div>`).join("")}</div>
-  <p class="mut" style="margin-bottom:0">League winners enter a random draw. Skill-testing question required. No purchase necessary.</p></section>`;
+function rewardsPage(){
+  return `<div class="sec"><h2>${esc(t("rewards"))}</h2></div>
+  <div class="cols"><div>
+  <div class="mut" style="font-weight:800;margin:0 2px 8px;text-transform:uppercase;letter-spacing:.06em">Earned</div>
+  ${S.earned.length?S.earned.map(c=>`<div class="coupon"><span class="stk red" style="margin-bottom:8px">Ready to use</span><div class="off">${esc(c.k)}</div><div class="mut">Show at the till · Coke packs of 6 or fewer · Expires Sun, Dec 19</div>${barcode(c.code)}<div class="mut" style="text-align:center;letter-spacing:.3em;font-weight:700">${esc(c.code)}</div></div>`).join(""):`<div class="card" style="text-align:center"><p class="mut" style="margin:0 0 10px">No rewards yet. Win your league this week to enter the draw.</p><button class="btn ghost" data-go="board">${esc(t("board"))}</button></div>`}
+  <section class="raps grain halftone"><span class="stk red">Season prize</span><h3>2 Raptors season tickets</h3><p style="margin:0;font-size:13px;color:#ccc">Top 12 in season points compete in a final week. You're #${S.phase==="final"&&S.won?19:27}.</p><button class="btn white" style="margin-top:12px" data-act="seasonLb">See season standings</button></section>
+  </div><div>
+  <div class="mut" style="font-weight:800;margin:0 2px 8px;text-transform:uppercase;letter-spacing:.06em">Weekly draw prizes</div>
+  ${PRIZES.map(p=>`<div class="ticket ${p[2]}"><div class="l"><b>${esc(p[0])}</b><span class="mut">${p[1]} · league winners only</span></div><div class="r"><small>Odds</small><b>${p[3]}%</b></div></div>`).join("")}
+  <section class="card"><h3>Eligibility</h3><ul class="rules mut" style="margin:0;padding-left:18px"><li>Win your league in a week to enter that week's draw.</li><li>Answer a skill-testing question before claiming.</li><li>Open to Canadian residents 14+. Players under the age of majority need a parent's OK to claim.</li><li>No purchase necessary. One entry per person per week.</li><li>Coupons work on Coke packs of 6 or fewer and expire after 2 weeks.</li></ul></section>
+  </div></div>`;
 }
 
-// ---------- sheets ----------
-function scanSheet(prefill){
-  sheet(`<h2>${esc(t("scanT"))}</h2><p class="mut">${esc(t("scanTxt"))}</p>
-  <svg viewBox="0 0 120 120" width="120" height="120" style="display:block;margin:6px auto" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#E41E2B" stroke-width="4" stroke-dasharray="26 52" stroke-dashoffset="13"/><g fill="#15171a"><rect x="30" y="30" width="22" height="22"/><rect x="68" y="30" width="22" height="22"/><rect x="30" y="68" width="22" height="22"/><rect x="70" y="70" width="8" height="8"/><rect x="82" y="80" width="8" height="10"/></g></svg>
-  <label class="mut" for="code">${esc(t("enter"))}</label><input class="inp" id="code" autocomplete="off" value="${esc(prefill||"")}" placeholder="COKE-W7">
-  <div class="err" id="cerr"></div>
-  <button class="btn" data-act="redeem">${esc(t("enter"))}</button>
-  <button class="btn ghost" style="margin-top:8px" data-act="democode">${esc(t("demo"))}</button>
-  <button class="mut" style="background:none;width:100%;margin-top:10px;min-height:36px;text-decoration:underline" data-act="free">${esc(t("free"))}</button>`);
-}
-function unlock(){
-  const first=!S.entered;S.entered=true;if(first)S.streak=Math.min(4,S.streak+1);save();closeSheet();
-  sheet(`<div class="ob"><div class="num">&#10003;</div><h2>${esc(t("unlocked"))}</h2>${S.streak>=4?`<div class="medal" style="text-align:left;margin:12px 0"><svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F5B700"/><path d="M7 12l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg><div><b>${esc(t("weekly"))}</b><div class="mut">${esc(t("weeklyTxt"))}</div></div></div>`:""}<button class="btn" data-act="draftClose">${esc(t("create"))}</button></div>`);
-}
-function stqSheet(){
-  sheet(`<h2>${esc(t("stq"))}</h2><p class="mut">${esc(t("stqTxt"))}</p><p style="font-size:24px;font-weight:800;text-align:center;margin:14px 0">(12 &times; 3) + 18 &divide; 6 &minus; 4 = ?</p>
-  <input class="inp" id="ans" inputmode="numeric" autocomplete="off" placeholder="?"><div class="err" id="aerr"></div><button class="btn" data-act="answer">${esc(t("check"))}</button>`);
-}
-function drawSheet(){
-  sheet(`<h2>${esc(t("draw"))}</h2><div class="reel" id="reel">?</div><button class="btn" id="spin" data-act="spin">${esc(t("draw"))}</button>`);
-}
-function spin(){
-  const btn=$("spin");if(btn){btn.disabled=true;btn.textContent=t("drawing")}
-  const r=Math.random()*100;let acc=0,k="p1";for(const [kk,w] of PRIZES){acc+=w;if(r<acc){k=kk;break}}
-  let n=0;const reel=$("reel");
-  const iv=setInterval(()=>{reel.textContent=t(PRIZES[n%5][0]);n++;if(n>18){clearInterval(iv);reel.textContent=t(k);
-    S.prize=k;const code="CC"+Math.random().toString(36).slice(2,8).toUpperCase();S.coupons.unshift({k,code});save();
-    btn.disabled=false;btn.textContent=t("toWallet")+" →";btn.dataset.act="rewardsClose";render()}},110);
-}
-function onboarding(i){
-  const k=["ob1","ob2","ob3"][i];
-  sheet(`<div class="ob"><div class="num">${i+1}</div><h2>${esc(t(["how1","how2","how3"][i]))}</h2><p class="mut">${esc(t(k))}</p>
-  <div class="dots">${[0,1,2].map(j=>`<i class="${j===i?"on":""}"></i>`).join("")}</div>
-  <button class="btn" data-ob="${i+1}">${esc(i<2?t("next"):t("start"))}</button>
-  <button class="mut" style="background:none;width:100%;margin-top:8px;min-height:36px" data-ob="3">${esc(t("skip"))}</button></div>`);
+function profilePage(){
+  const u=S.user||{name:"Guest",city:"Brampton"};
+  const ach=[["First scan",1,"#E41D2D"],["Weekly+ drinker",S.streak>=4,"#F4B400"],["League winner",S.won,"#17408B"],["Captain genius",S.won&&S.cap!==null,"#151515"],["Full squad",S.saved,"#007A33"],["Top 12",false,"#CE1141"]];
+  return `<div class="cols"><div>
+  <section class="card dark grain"><div class="row"><div class="av-me" style="width:64px;height:64px;font-size:26px">${esc(u.name[0]||"G")}</div><div><h2 class="hd" style="font-size:40px;margin:0">${esc(u.name)}</h2><div class="mut" style="color:#bbb">${esc(u.city)} · Member since Week 4</div></div></div>
+    <div class="how3" style="margin-top:14px">${[[S.scans.length,"Scans"],[S.streak+"/4",t("streak")],["#"+(S.phase==="final"&&S.won?19:27),t("seasonRank")]].map(x=>`<div style="background:#262626;color:#fff"><b style="color:#fff">${x[0]}</b>${esc(x[1])}</div>`).join("")}</div></section>
+  <section class="card"><h3>Achievements</h3><div class="ach">${ach.map(a=>`<div class="${a[1]?"":"lock"}"><svg viewBox="0 0 48 48"><path d="M24 3l17 8v12c0 11-7 19-17 22C14 42 7 34 7 23V11z" fill="${a[2]}"/><path d="M24 13l3 6.2 6.8.8-5 4.6 1.3 6.7L24 28l-6.1 3.3 1.3-6.7-5-4.6 6.8-.8z" fill="#fff"/></svg>${esc(a[0])}</div>`).join("")}</div></section>
+  </div><div>
+  <section class="card"><h3>Scan history</h3>${[...S.scans].reverse().map(s=>`<div class="hist"><div style="width:28px">${CAN()}</div><div><b>${esc(s.p)}</b><div class="mut">${esc(s.w)} · ${esc(s.c)}</div></div><span class="stk blue">Verified</span></div>`).join("")}</section>
+  <section class="card"><h3>My teams</h3>${S.saved?`<div class="row"><b>Week 7 · Group Chat League</b><span class="sp num" style="font-size:24px">${Math.round(S.me)} pts</span></div><div class="mut" style="margin-top:4px">${S.team.map(id=>esc(P[id].n.split(" ").slice(-1)[0])+(id===S.cap?" (C)":id===S.vc?" (VC)":"")).join(", ")}</div>`:'<p class="mut" style="margin:0">No team yet this week.</p>'}</section>
+  <section class="card"><h3>Settings</h3><label class="lbl" for="lang2">${esc(t("lang"))}</label><select class="inp" id="lang2"><option value="en">English</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select>
+    <button class="btn ghost" data-act="reset">Reset demo</button></section>
+  </div></div>`;
 }
 
-// ---------- render ----------
+function howPage(){
+  return `<div class="sec"><h2>${esc(t("how"))}</h2></div>
+  <div class="cols"><div>
+  <div class="steps">${[["Scan a Coke","Scan the QR on any Coke pack of 6 or fewer. It unlocks this week. No purchase necessary: free codes are available."],["Join a league","Create a league or join your friends with an invite code. 4 to 12 players, one league per account."],["Draft 8 NBA players","You have 100 credits. Pick at least 1 of each position (PG, SG, SF, PF, C), max 5 from one team."],["Pick C and VC","Your Captain scores 2x points and Vice-captain scores 1.5x. Choose wisely."],["Watch game night","Points update live as your players score in real NBA games all week."],["Win and get rewarded","Win your league to enter the weekly prize draw. Season points decide the top 12 for Raptors tickets."]].map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join("")}</div>
+  </div><div>
+  <section class="card"><h3>Scoring</h3><table class="sc"><tbody>${[["Point scored","1"],["Rebound","1.2"],["Assist","1.5"],["Steal","3"],["Block","3"],["Turnover","-1"],["Captain","2x"],["Vice-captain","1.5x"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></section>
+  <div class="mut" style="font-weight:800;margin:4px 2px 8px;text-transform:uppercase;letter-spacing:.06em">FAQ</div>
+  ${[["Do I have to buy a Coke to play?","No. Request a free entry code from the Scan page. Buying is never required to enter or win."],["What counts as a week?","Monday to Sunday. Lineups lock when the first game of the week tips off."],["I'm new to basketball. Can I still play?","Yes. Use Quick pick, check each player's average points, and follow the scoring table."],["How do you stop cheating?","Codes work once and are tied to one account. One entry and one league per account each week. Prizes need a skill-testing question."],["How are prizes picked?","Each league's weekly winner enters a random draw. Season points decide the top 12 for the Raptors tickets final."]].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}
+  </div></div>`;
+}
+
+// ===================== SHEETS =====================
+function playerSheet(id){const p=P[id];const l5=[0,1,2,3,4].map(i=>Math.round(p.fp*(0.7+((id*7+i*13)%9)/14)));const mx=Math.max(...l5);const on=S.team.includes(id);const w=why(p);
+  sheet(`<button class="x" data-act="close" aria-label="Close">&times;</button><div class="row">${head(p,64)}<div><h2 class="hd" style="font-size:34px;margin:0">${esc(p.n)}${p.ca?LEAF:""}</h2><div class="mut">${TEAMS[p.t][2]} ${TEAMS[p.t][0]} · ${p.pos} · #${p.no}</div></div></div>
+  <div class="stat3"><div><b>${p.ppg}</b><small>PTS</small></div><div><b>${p.rpg}</b><small>REB</small></div><div><b>${p.apg}</b><small>AST</small></div><div><b>${p.fp}</b><small>AVG FP</small></div></div>
+  <div class="card" style="margin-bottom:12px"><h3>Last 5 games · fantasy points</h3><div class="bars">${l5.map(v=>`<div style="height:${Math.round(v/mx*100)}%"><span>${v}</span></div>`).join("")}</div><div class="mut">${p.cr} credits · Selected by ${p.sel}% · sample stats</div></div>
+  <button class="btn" data-pick="${id}" ${!on&&w?"disabled":""}>${on?"Remove from team":w?esc(w):"Add to team"}</button>`)}
+function viewTeamSheet(k){const i=k==="me"?-1:+k.slice(1);const ids=i<0?S.team:friendTeam(i);const n=i<0?meName():fr(i).n;
+  sheet(`<button class="x" data-act="close" aria-label="Close">&times;</button><h2 class="hd" style="font-size:36px;margin:0 0 10px">${esc(n)}'s team</h2>${ids.length?courtView(ids,i<0):'<p class="mut">No team submitted yet.</p>'}${i>=0?'<p class="mut">Captain and vice-captain stay hidden until lineups lock.</p>':""}`)}
+function onboard(i){
+  const pics=[`<div class="obimg wood grain"><div style="width:96px">${BALL}</div></div>`,`<div class="obimg" style="background:var(--red)"><div style="width:70px">${CAN()}</div></div>`,`<div class="obimg" style="background:var(--blue)"><div class="podium" style="width:70%"><div class="pd"><div class="st" style="height:50px;background:#fff;color:var(--ink)"><b>2</b></div></div><div class="pd"><div class="st" style="height:80px;background:var(--red)"><b>1</b></div></div><div class="pd"><div class="st" style="height:36px;background:var(--ink)"><b>3</b></div></div></div></div>`];
+  const tx=[["Welcome to Courtside","Free weekly NBA fantasy with your friends, powered by Coca-Cola."],["Scan a Coke to play","Scan any Coke pack of 6 or fewer to unlock the week. No purchase necessary."],["Draft, play, win","Pick 8 NBA players, beat your friends, enter the prize draw."]];
+  if(i===3)return signup();
+  sheet(`${pics[i]}<h2 class="hd" style="font-size:42px;margin:0 0 6px;text-align:center">${tx[i][0]}</h2><p class="mut" style="text-align:center;font-size:15px">${tx[i][1]}</p><div class="dots">${[0,1,2].map(j=>`<i class="${j===i?"on":""}"></i>`).join("")}</div><button class="btn big" data-ob="${i+1}">${esc(t("next"))}</button><button style="display:block;margin:10px auto 0;font-weight:700;color:var(--mut);min-height:40px" data-ob="3">${esc(t("skip"))}</button>`)}
+function signup(){sheet(`<h2 class="hd" style="font-size:42px;margin:0 0 4px">${esc(t("signup"))}</h2><p class="mut" style="margin-top:0">Just a name for your league. Demo: saved on this phone only.</p>
+  <label class="lbl" for="un">Display name</label><input class="inp" id="un" maxlength="18" placeholder="e.g. Priya" autocomplete="off">
+  <label class="lbl" for="uc">City</label><select class="inp" id="uc">${["Brampton","Mississauga","Toronto","Hamilton","Ottawa","Other"].map(c=>`<option>${c}</option>`).join("")}</select>
+  <label class="lbl" for="ut">Team name</label><input class="inp" id="ut" maxlength="22" placeholder="e.g. Six Pack Shooters" autocomplete="off">
+  <label class="check"><input type="checkbox" id="uage"> I'm 14 or older and agree to the contest rules</label><div class="err" id="uerr"></div>
+  <button class="btn big" data-act="signup">${esc(t("cont"))}</button>`)}
+function stqSheet(){sheet(`<h2 class="hd" style="font-size:40px;margin:0">${esc(t("stq"))}</h2><p class="mut">Required by Canadian contest rules before any prize is awarded.</p><p class="num" style="font-size:44px;text-align:center;margin:12px 0">(12 × 3) + 18 ÷ 6 − 4 = ?</p><input class="inp" id="ans" inputmode="numeric" autocomplete="off" placeholder="Your answer"><div class="err" id="aerr"></div><button class="btn big" data-act="answer">${esc(t("submit"))}</button>`)}
+function drawSheet(){sheet(`<h2 class="hd" style="font-size:40px;margin:0">${esc(t("spin"))}</h2><p class="mut">Correct! Spin for this week's prize.</p><div class="reel" id="reel">?</div><button class="btn big" id="spinb" data-act="spin">${esc(t("spin"))}</button>`)}
+function spin(){const b=$("spinb");b.disabled=true;let r=Math.random()*100,k=PRIZES[0][0],acc=0;for(const p of PRIZES){acc+=p[3];if(r<acc){k=p[0];break}}
+  let n=0;const reel=$("reel");const iv=setInterval(()=>{reel.textContent=PRIZES[n%PRIZES.length][0];n++;if(n>20){clearInterval(iv);reel.textContent=k;reel.style.background="var(--red)";
+  S.earned.unshift({k,code:"CC"+Math.random().toString(36).slice(2,8).toUpperCase()});S.claimed=true;save();render();b.disabled=false;b.textContent="See your rewards";b.dataset.act="toRewards"}},100)}
+
+// ===================== RENDER =====================
+const TABS=[["home","home"],["leagues","leagues"],["scan","scan"],["board","board"],["rewards","rewards"]];
 function render(){
   document.documentElement.lang=S.lang;$("lang").value=S.lang;
-  $("tagline").textContent=t("tag");$("foot").textContent=t("foot");
-  nav();
-  app.innerHTML=S.tab==="home"?home():S.tab==="league"?league():S.tab==="team"?draft():S.tab==="live"?liveTab():rewards();
+  $("meBtn").textContent=(S.user&&S.user.name||"Y")[0].toUpperCase();
+  $("nav").innerHTML=TABS.map(([k,ic])=>k==="scan"?`<button class="scanb ${S.tab===k?"on":""}" data-go="scan" aria-label="${esc(t("scan"))}"><i>${IC.scan}</i><span>${esc(t("scan"))}</span></button>`:`<button data-go="${k}" class="${S.tab===k?"on":""}">${IC[ic]}<span>${esc(t(k))}</span></button>`).join("")+
+    `<button data-go="team" class="${S.tab==="team"?"on":""}" style="display:none" id="navTeam"></button>`;
+  const pg={home,scan:scanPage,team:teamPage,leagues:leaguesPage,board:boardPage,rewards:rewardsPage,profile:profilePage,how:howPage}[S.tab]||home;
+  $("main").innerHTML=pg();
+  $("foot").textContent="Concept demo by SWAN Consulting for BU111. Not an official Coca-Cola or NBA product. Logos are placeholders; players, stats, scores and prizes are sample data.";
+  const l2=$("lang2");if(l2)l2.value=S.lang;
 }
 
-// ---------- events ----------
+// ===================== EVENTS =====================
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.tab)return go(b.dataset.tab);
-  if(b.dataset.filter){S.filter=b.dataset.filter;save();return render()}
-  if(b.dataset.pick!==undefined){const id=+b.dataset.pick;const i=S.team.indexOf(id);
-    if(i>=0){S.team.splice(i,1);if(S.cap===id)S.cap=null;if(S.vc===id)S.vc=null}else if(canAdd(P[id]))S.team.push(id);
-    S.saved=false;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
-  if(b.dataset.c!==undefined){const id=+b.dataset.c;S.cap=id;if(S.vc===id)S.vc=null;save();return render()}
-  if(b.dataset.v!==undefined){const id=+b.dataset.v;S.vc=id;if(S.cap===id)S.cap=null;save();return render()}
-  if(b.dataset.ob!==undefined){const n=+b.dataset.ob;if(n>=3){S.ob=false;save();closeSheet();if(location.hash==="#pack-coke")scanSheet("COKE-W7")}else onboarding(n);return}
-  const a=b.dataset.act;
-  if(a==="scan")return scanSheet();
-  if(a==="free"){scanSheet("FREE-"+Math.random().toString(36).slice(2,6).toUpperCase());return}
-  if(a==="democode"){$("code").value="COKE-W7";return}
-  if(a==="redeem"){const v=($("code").value||"").trim().toUpperCase();if(/^(COKE|FREE)-[A-Z0-9]{2,}$/.test(v))unlock();else $("cerr").textContent=t("bad");return}
-  if(a==="draftClose"){closeSheet();return go("team")}
-  if(a==="draft"){S.draftStep=1;return go("team")}
-  if(a==="auto"){autoPick();S.saved=false;save();return render()}
-  if(a==="next"){if(S.team.length!==8){$("err").textContent=t("needEight");return}
-    if(POS.some(x=>!S.team.some(id=>P[id].pos===x))){$("err").textContent=t("needPos");return}
-    S.draftStep=2;save();render();window.scrollTo(0,0);return}
-  if(a==="back"){S.draftStep=1;save();return render()}
-  if(a==="save"){S.saved=true;S.draftStep=1;S.simDone=false;S.sim=0;S.me=0;S.pts={};S.feed=[];S.won=false;S.prize=null;save();toast(t("saved"));return go("live")}
-  if(a==="sim"){if(!timer)startSim();return}
-  if(a==="stq")return stqSheet();
-  if(a==="answer"){if(($("ans").value||"").trim()==="35"){S.stq=true;save();drawSheet()}else $("aerr").textContent=t("wrong");return}
+  const d=b.dataset;
+  if(d.go){if(d.go==="team"&&S.saved)S.step="pick";close();return go(d.go)}
+  if(d.pf){S.pf=d.pf;save();return render()}
+  if(d.sort){S.sort=d.sort;save();return render()}
+  if(d.lb){S.lbView=d.lb;save();return render()}
+  if(d.info!==undefined)return playerSheet(+d.info);
+  if(d.team)return viewTeamSheet(d.team);
+  if(d.pick!==undefined){const id=+d.pick,i=S.team.indexOf(id);
+    if(i>=0){S.team.splice(i,1);if(S.cap===id)S.cap=null;if(S.vc===id)S.vc=null}else if(!why(P[id]))S.team.push(id);else return toast(why(P[id]));
+    S.saved=false;save();const y=window.scrollY;const wasSheet=!$("sheet").hidden;close();render();window.scrollTo(0,y);
+    const nb=document.querySelector(`[data-pick="${id}"].addb`);if(nb)nb.classList.add("pulse");
+    if(wasSheet)toast(i>=0?"Removed":"Added to your team");return}
+  if(d.c!==undefined){const id=+d.c;S.cap=id;if(S.vc===id)S.vc=null;save();return render()}
+  if(d.v!==undefined){const id=+d.v;S.vc=id;if(S.cap===id)S.cap=null;save();return render()}
+  if(d.ob!==undefined){const n=+d.ob;if(n>=3){signup()}else onboard(n);return}
+  const a=d.act;
+  if(a==="close")return close();
+  if(a==="tapscan"){if(S.entered)return unlockSheet("COKE-W7");const btn=b;btn.disabled=true;btn.textContent="Scanning...";setTimeout(()=>unlockSheet("COKE-W7"),900);return}
+  if(a==="demo"){$("code").value="COKE-W7";return}
+  if(a==="free"){const c="FREE-"+Math.random().toString(36).slice(2,6).toUpperCase();if(S.tab!=="scan")go("scan");$("code").value=c;toast("Free code added. Tap Enter code.");return}
+  if(a==="redeem"){const v=($("code").value||"").trim().toUpperCase();
+    if(!/^(COKE|FREE)-[A-Z0-9]{2,}$/.test(v))return $("cerr").textContent="That code doesn't look right. Try COKE-W7.";
+    if(S.used.includes(v))return $("cerr").textContent="This code has already been used.";
+    return unlockSheet(v)}
+  if(a==="toTeam"){close();S.step="pick";return go("team")}
+  if(a==="auto"){S.team=[];const pool=[...P].sort((x,y)=>y.fp/y.cr-x.fp/x.cr+(y.sel-x.sel)/200);
+    for(const [x] of POS){const p=pool.find(p=>p.pos===x&&!S.team.includes(p.id)&&!why(p)&&cost()+p.cr<=100-(8-S.team.length-1)*6.5);if(p)S.team.push(p.id)}
+    for(const p of pool){if(S.team.length>=8)break;if(!S.team.includes(p.id)&&!why(p)&&cost()+p.cr<=100-(8-S.team.length-1)*6.5)S.team.push(p.id)}
+    S.saved=false;save();return render()}
+  if(a==="clear"){S.team=[];S.cap=S.vc=null;S.saved=false;save();return render()}
+  if(a==="preview"){S.step="preview";save();render();return window.scrollTo(0,0)}
+  if(a==="backPick"){S.step="pick";save();return render()}
+  if(a==="next"){if(S.team.length!==8)return toast("Pick 8 players");if(POS.some(([x])=>!posN(x)))return toast("Pick at least 1 of every position");S.step="cvc";save();render();return window.scrollTo(0,0)}
+  if(a==="saveTeam"){S.saved=true;S.step="pick";S.phase="pre";S.me=0;S.oth=[0,0,0,0,0];S.won=false;S.claimed=false;save();toast("Team submitted! See you at game night.");return go("board")}
+  if(a==="sim")return startSim();
+  if(a==="claim")return stqSheet();
+  if(a==="answer"){if(($("ans").value||"").trim()==="35")return drawSheet();return $("aerr").textContent="Not quite. Try again."}
   if(a==="spin")return spin();
-  if(a==="rewardsClose"){closeSheet();return go("rewards")}
-  if(a==="rewards")return go("rewards");
-  if(a==="copy"){const link=location.href.split("#")[0];(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>toast(t("copied")),()=>toast(link));return}
-  if(a==="joinsf"){toast(t("superfan")+" ✓");return}
+  if(a==="toRewards"){close();return go("rewards")}
+  if(a==="seasonLb"){S.lbView="season";return go("board")}
+  if(a==="copy"||a==="share"){const link=location.href.split("#")[0];const txt=a==="share"?`Join my Courtside league! Code CKE-7Q2X ${link}`:"CKE-7Q2X";
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(a==="share"?"Invite copied. Paste it in your group chat.":"Code copied"),()=>toast(txt));return}
+  if(a==="decline"){toast("Invitation declined");b.closest(".card").style.display="none";return}
+  if(a==="createLg")return toast("One league per account. You're already in Group Chat League.");
+  if(a==="signup"){const n=($("un").value||"").trim();if(!n)return $("uerr").textContent="Add a display name.";if(!$("uage").checked)return $("uerr").textContent="Please confirm you're 14 or older.";
+    S.user={name:n.slice(0,18),city:$("uc").value,team:($("ut").value||"").trim()||"Your Team"};S.ob=false;save();close();render();
+    if(location.hash==="#pack-coke"&&!S.entered){go("scan");setTimeout(()=>unlockSheet("COKE-W7"),300)}return}
+  if(a==="reset"){if(timer){clearInterval(timer);timer=null}try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+"-lock")}catch(err){}S=fresh();close();render();onboard(0);return}
 });
-$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"&&!timer)closeSheet()});
-$("lang").addEventListener("change",e=>{S.lang=e.target.value;save();render();if(!$("sheet").hidden&&S.ob)onboarding(0)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
-setInterval(()=>{const c=$("cd");if(c)c.innerHTML=cdHTML()},30000);
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"&&!S.ob)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!S.ob)close()});
+document.addEventListener("change",e=>{if(e.target.id==="lang"||e.target.id==="lang2"){S.lang=e.target.value;save();render()}});
+setInterval(()=>{const c=$("clk");if(c)c.innerHTML=clock()},1000);
 
-// ---------- start ----------
-if(S.tab==="live"&&S.sim)S.sim=0;
+// ===================== START =====================
 render();
-if(location.hash==="#pack-coke"){if(S.ob){S.ob=false;save()}scanSheet("COKE-W7")}
-else if(S.ob)onboarding(0);
+if(location.hash==="#pack-coke"){
+  if(S.ob){S.user=S.user||{name:"Guest",city:"Brampton",team:"Your Team"};S.ob=false;save()}
+  go("scan");setTimeout(()=>unlockSheet("COKE-W7"),400);
+}else if(S.ob)onboard(0);
 }
 </script>
 </body>
